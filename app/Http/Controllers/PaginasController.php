@@ -11,4 +11,14 @@ class PaginasController extends Controller
     {
         return view('pages.over-ons');
     }
+
+    public function tankstation()
+    {
+        return view('pages.tankstation');
+    }
+
+    public function taxiVerhuur()
+    {
+        return view('pages.taxi-verhuur');
+    }
 }

@@ -199,6 +199,18 @@ class DienstenController extends Controller
                 ['title' => 'Elektronica', 'desc' => 'Relais, voeding en storingen verhelpen'],
             ],
         ],
+        'schade' => [
+            'title'     => 'Schadeservice',
+            'video'     => '/assets/hero-bg-home.mp4',
+            'intro'     => 'Schade aan je auto? Wij herstellen deuken, krassen en carrosserieschade vakkundig en snel.',
+            'wat_title' => "Hoe pakken we\n schade aan?",
+            'wat_intro' => 'Van kleine parkeerdeuk tot grotere aanrijdingsschade: wij zorgen voor een nette reparatie en begeleiden je bij de verzekeringsafhandeling.',
+            'stappen'   => [
+                ['title' => 'Schade-inspectie', 'desc' => 'Beoordeling van de schade en een duidelijke offerte'],
+                ['title' => 'Reparatie & herstel', 'desc' => 'Deuken, krassen en plaatwerk vakkundig hersteld'],
+                ['title' => 'Afwerking & oplevering', 'desc' => 'Spuitwerk, polijsten en eindcontrole op kwaliteit'],
+            ],
+        ],
     ];
 
     public function show(string $slug)

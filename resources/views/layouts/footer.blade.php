@@ -65,7 +65,7 @@
 <div class="w-full h-auto bg-[#111f2b]">
     <div class="max-w-[1440px] h-auto mx-auto py-[5rem] flex flex-col gap-[1rem] relative px-[1.5rem]" id="afspraak">
         <h2 class="text-4xl text-white font-bold">Plan uw afspraak eenvoudig online.</h2>
-        <p class="text-base text-white font-medium opacity-80 lg:max-w-[600px] w-full mb-4">Maak snel en gemakkelijk een afspraak via onze online planner en profiteer van de uitstekende service van Autobedrijf Overbeek. Wij staan klaar om u en uw auto de beste zorg te bieden!</p>
+        <p class="text-base text-white font-medium opacity-80 lg:max-w-[600px] w-full mb-4">Maak snel en gemakkelijk een afspraak via onze online planner en profiteer van de uitstekende service van Garage Overbeek. Wij staan klaar om u en uw auto de beste zorg te bieden!</p>
         <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="w-fit px-[2rem] rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-[0.75rem] cursor-pointer">Afspraak inplannen</a>
         <img src="/assets/man.png" class="hidden lg:block max-w-[60%] lg:max-w-[300px] absolute z-[1] lg:right-0 bottom-0">
     </div>
@@ -74,8 +74,15 @@
     <div class="max-w-[1440px] h-auto mx-auto py-[5rem] px-[1.5rem]">
         <div class="w-full flex flex-col lg:flex-row gap-[3rem] lg:gap-[6rem]">
             <div class="w-full lg:w-1/4 h-full flex flex-col gap-[1rem]">
-                <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="max-w-[200px]">
+                <img src="/assets/logo-overbeek.png" alt="Garage Overbeek" class="max-w-[200px]">
                 <p class="text-white leading-[2] opacity-[80%] text-[15px]">Bij ons staat betrouwbaarheid, service en persoonlijk contact al drie generaties centraal. Van onderhoud en occasions tot tanken en verhuur. Wij houden u mobiel.</p>
+                <a href="https://www.facebook.com/autobedrijfoverbeek" target="_blank" rel="noopener" class="text-white hover:opacity-70 transition w-fit" aria-label="Facebook">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                </a>
+                <div class="flex items-center gap-3 mt-1">
+                    <img src="/assets/bovag.png" alt="BOVAG" class="h-12">
+                    <img src="/assets/rdw-erkend.jpg" alt="RDW Erkend" class="h-12">
+                </div>
             </div>
             <div class="w-full lg:w-3/4 h-full flex flex-col lg:flex-row justify-end gap-[2rem] lg:gap-[4rem]">
                 <div class="w-fit h-full flex flex-col gap-[1rem]">
@@ -88,19 +95,25 @@
                     </ul>
                 </div>
                 <div class="w-fit h-full flex flex-col gap-[1rem]">
-                    <h3 class="text-[18px] font-semibold text-white">Klantenservice</h3>
+                    <h3 class="text-[18px] font-semibold text-white">Openingstijden</h3>
                     <ul class="flex flex-col gap-[0.5rem] opacity-[80%]">
-                        <li><a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-[15px] text-white hover:underline">Afspraak maken</a></li>
+                        <li class="text-[15px] text-white font-semibold">Werkplaats &amp; verkoop</li>
+                        <li class="text-[15px] text-white">Ma t/m vr: 7:30 – 18:00</li>
+                        <li class="text-[15px] text-white mb-[0.5rem]">Za: 7:30 – 15:00</li>
+                        <li class="text-[15px] text-white font-semibold">Tankstation</li>
+                        <li class="text-[15px] text-white mb-[0.5rem]">Ma t/m za: 7:30 – 19:00</li>
+                        <li class="text-[15px] text-white italic opacity-60">Zon- en feestdagen gesloten</li>
                     </ul>
                 </div>
                 <div class="w-fit h-full flex flex-col gap-[1rem]">
                     <h3 class="text-[18px] font-semibold text-white">Bedrijfsgegevens</h3>
                     <ul class="flex flex-col gap-[0.5rem] opacity-[80%]">
-                        <li class="text-[15px] text-white font-semibold">Autobedrijf Overbeek</li>
+                        <li class="text-[15px] text-white font-semibold">Garage Overbeek</li>
                         <li class="text-[15px] text-white">Dorpsstraat 4-6</li>
                         <li class="text-[15px] text-white mb-[0.5rem]">6999 AC Hummelo</li>
-                        <li class="text-[15px] text-white">KVK: 123456789</li>
-                        <li class="text-[15px] text-white">BTW: 123456789</li>
+                        <li><a href="tel:0314381674" class="text-[15px] text-white hover:underline flex items-center gap-2"><i class="fa-solid fa-phone fa-xs"></i> 0314 381 674</a></li>
+                        <li class="mb-[0.5rem]"><a href="mailto:info@autobedrijfoverbeek.nl" class="text-[15px] text-white hover:underline flex items-center gap-2"><i class="fa-solid fa-envelope fa-xs"></i> info@autobedrijfoverbeek.nl</a></li>
+                        <li class="text-[15px] text-white">KVK: 09025949</li>
                     </ul>
                 </div>
             </div>

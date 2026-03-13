@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Over ons | Autobedrijf Overbeek</title>
+    <title>Over ons | Garage Overbeek</title>
     <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <script src="https://kit.fontawesome.com/4180a39c11.js" crossorigin="anonymous"></script>
@@ -34,7 +34,7 @@
                 <div class="max-w-[1400px] mx-auto h-full flex flex-col justify-center px-4">
                     <h1 class="text-3xl md:text-5xl text-white font-bold mb-4 md:mb-6 max-w-[34rem]">Over ons</h1>
                     <p class="text-sm md:text-base text-white/80 font-medium max-w-[34rem]">
-                        Een familiebedrijf met drie generaties vakmanschap. Eerlijke service, persoonlijke aandacht en betrouwbare mobiliteit sinds 1963.
+                        Een familiebedrijf met drie generaties vakmanschap. Eerlijke service, persoonlijke aandacht en betrouwbare mobiliteit sinds 1957.
                     </p>
                 </div>
             </div>
@@ -52,10 +52,10 @@
                 </div>
             </div>
             <div class="w-full lg:w-1/2 flex flex-col justify-center">
-                <h2 class="text-2xl md:text-4xl text-white font-bold">Familiebedrijf Overbeek</h2>
-                <h3 class="text-base md:text-xl text-[#2b7fff] font-semibold mb-4 md:mb-6">Sinds 1963 een vertrouwd adres in Hummelo</h3>
+                <h2 class="text-2xl md:text-4xl text-white font-bold">Autobedrijf Overbeek</h2>
+                <h3 class="text-base md:text-xl text-[#2b7fff] font-semibold mb-4 md:mb-6">Sinds 1957 een vertrouwd adres in Hummelo</h3>
                 <p class="text-white/90 leading-relaxed mb-3">
-                    Autobedrijf Overbeek staat voor betrouwbaarheid en vakmanschap. In onze moderne werkplaats combineren we jarenlange ervaring met de nieuwste apparatuur.
+                    Garage Overbeek staat voor betrouwbaarheid en vakmanschap. In onze moderne werkplaats combineren we jarenlange ervaring met de nieuwste apparatuur.
                 </p>
                 <p class="text-white/90 leading-relaxed mb-3">
                     Of het nu gaat om APK, onderhoud, aircoservice of storingsdiagnose: we denken met u mee en houden u mobiel. Ons team kent korte lijnen en geeft eerlijk advies.

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Autobedrijf Overbeek - Sinds 1963</title>
+  <title>Garage Overbeek - Sinds 1957</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>

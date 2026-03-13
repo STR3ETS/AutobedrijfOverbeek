@@ -1,7 +1,7 @@
 {{-- Header --}}
 <div class="absolute z-[500] top-2 left-0 right-0 ml-auto mr-auto max-w-[1400px] w-full md:py-[2rem] flex items-center justify-between px-4">
   <a href="/" class="shrink-0" aria-label="Ga naar Home">
-    <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="max-w-[150px] lg:max-w-[200px]">
+    <img src="/assets/logo-overbeek.png" alt="Garage Overbeek" class="max-w-[180px] lg:max-w-[240px]">
   </a>
 
   {{-- Desktop navigatie --}}
@@ -41,12 +41,19 @@
           <li><a href="{{ route('diensten.show','koppeling-vervangen') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Koppeling vervangen</a></li>
 
           <li><a href="{{ route('diensten.show','verlichting') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Verlichting vervangen &amp; afstellen</a></li>
+          <li><a href="{{ route('diensten.show','schade') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Schadeservice</a></li>
         </ul>
       </div>
     </li>
 
     <li>
       <a href="https://www.taggle.nl/632279" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Occasions</a>
+    </li>
+    <li>
+      <a href="{{ url('/tankstation') }}" class="text-[15px] text-white hover:underline">Tankstation</a>
+    </li>
+    <li>
+      <a href="{{ url('/taxi-verhuur') }}" class="text-[15px] text-white hover:underline">Taxi & Verhuur</a>
     </li>
     <li>
       <a href="{{ url('/over-ons') }}" class="text-[15px] text-white hover:underline">Over ons</a>
@@ -82,7 +89,7 @@
   {{-- panel --}}
   <div class="absolute right-0 top-0 h-full w-[88%] max-w-[420px] bg-white shadow-2xl flex flex-col">
     <div class="flex items-center justify-between p-4 border-b border-gray-200">
-      <img src="/assets/logo-overbeek-zwart.png" alt="Autobedrijf Overbeek" class="h-8">
+      <img src="/assets/logo-overbeek-zwart.png" alt="Garage Overbeek" class="h-10">
       <button id="navClose" class="p-2 rounded-md" aria-label="Sluit menu">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M6 6L18 18M6 18L18 6" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
@@ -128,10 +135,13 @@
             <li><a href="{{ route('diensten.show','koppeling-vervangen') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Koppeling vervangen</a></li>
 
             <li><a href="{{ route('diensten.show','verlichting') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Verlichting vervangen &amp; afstellen</a></li>
+            <li><a href="{{ route('diensten.show','schade') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Schadeservice</a></li>
           </ul>
         </li>
 
         <li><a href="https://www.taggle.nl/632279" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
+        <li><a href="{{ url('/tankstation') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Tankstation</a></li>
+        <li><a href="{{ url('/taxi-verhuur') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Taxi & Verhuur</a></li>
         <li><a href="{{ url('/over-ons') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Over ons</a></li>
         <li><a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Afspraak maken</a></li>
       </ul>
