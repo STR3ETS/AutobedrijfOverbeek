@@ -2,10 +2,58 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DienstenController;
+use App\Http\Controllers\OccasionsController;
 use App\Http\Controllers\PaginasController;
+use App\Http\Controllers\Beheer;
+use App\Models\Occasion;
 
-Route::get('/', function () { return view('welcome'); });
+Route::get('/', function () {
+    $occasions = Occasion::zichtbaar()
+        ->with('hoofdfoto')
+        ->orderByDesc('uitgelicht')
+        ->latest('gepubliceerd_op')
+        ->limit(8)
+        ->get();
+
+    return view('welcome', compact('occasions'));
+});
 Route::get('/diensten/{slug}', [DienstenController::class, 'show'])->name('diensten.show');
 Route::get('/over-ons',  [PaginasController::class, 'overOns']) ->name('overons');
 Route::get('/tankstation', [PaginasController::class, 'tankstation'])->name('tankstation');
 Route::get('/taxi-verhuur', [PaginasController::class, 'taxiVerhuur'])->name('taxi-verhuur');
+Route::get('/occasions', [OccasionsController::class, 'index'])->name('occasions.index');
+Route::get('/occasions/{occasion}', [OccasionsController::class, 'show'])->name('occasions.show');
+
+/*
+ * Beheeromgeving
+ */
+Route::prefix('beheer')->name('beheer.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/inloggen', [Beheer\InlogController::class, 'create'])->name('inloggen');
+        Route::post('/inloggen', [Beheer\InlogController::class, 'store'])->name('inloggen.verwerken');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::post('/uitloggen', [Beheer\InlogController::class, 'destroy'])->name('uitloggen');
+
+        Route::redirect('/', '/beheer/occasions')->name('dashboard');
+
+        Route::get('/occasions', [Beheer\OccasionController::class, 'index'])->name('occasions.index');
+        Route::get('/occasions/nieuw', [Beheer\OccasionController::class, 'create'])->name('occasions.create');
+        Route::post('/occasions', [Beheer\OccasionController::class, 'store'])->name('occasions.store');
+        Route::get('/occasions/{occasion}/bewerken', [Beheer\OccasionController::class, 'edit'])->name('occasions.edit');
+        Route::put('/occasions/{occasion}', [Beheer\OccasionController::class, 'update'])->name('occasions.update');
+        Route::patch('/occasions/{occasion}/status', [Beheer\OccasionController::class, 'status'])->name('occasions.status');
+        Route::delete('/occasions/{occasion}', [Beheer\OccasionController::class, 'destroy'])->name('occasions.destroy');
+
+        Route::post('/fotos', [Beheer\FotoController::class, 'store'])->name('fotos.store');
+        Route::delete('/fotos/{foto}', [Beheer\FotoController::class, 'destroy'])->name('fotos.destroy');
+
+        Route::get('/rdw/{kenteken}', Beheer\RdwController::class)->middleware('throttle:60,1')->name('rdw');
+
+        Route::get('/gebruikers', [Beheer\GebruikerController::class, 'index'])->name('gebruikers.index');
+        Route::post('/gebruikers', [Beheer\GebruikerController::class, 'store'])->name('gebruikers.store');
+        Route::put('/gebruikers/{gebruiker}', [Beheer\GebruikerController::class, 'update'])->name('gebruikers.update');
+        Route::delete('/gebruikers/{gebruiker}', [Beheer\GebruikerController::class, 'destroy'])->name('gebruikers.destroy');
+    });
+});

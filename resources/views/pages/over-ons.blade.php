@@ -7,7 +7,8 @@
     <title>Over ons | Garage Overbeek</title>
     <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <script src="https://kit.fontawesome.com/4180a39c11.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
         body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
@@ -64,7 +65,7 @@
                 <p class="text-white/90 mb-8">Dorpsstraat 4 – Hummelo</p>
                 <div class="flex flex-wrap gap-3">
                     <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Plan een afspraak in</a>
-                    <a href="https://www.taggle.nl/632279" target="_blank" rel="noopener" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk occasions</a>
+                    <a href="{{ route('occasions.index') }}" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk occasions</a>
                 </div>
             </div>
         </div>

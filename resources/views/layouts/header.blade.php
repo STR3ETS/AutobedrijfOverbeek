@@ -47,7 +47,7 @@
     </li>
 
     <li>
-      <a href="https://www.taggle.nl/632279" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Occasions</a>
+      <a href="{{ route('occasions.index') }}" class="text-[15px] text-white hover:underline">Occasions</a>
     </li>
     <li>
       <a href="{{ url('/tankstation') }}" class="text-[15px] text-white hover:underline">Tankstation</a>
@@ -139,7 +139,7 @@
           </ul>
         </li>
 
-        <li><a href="https://www.taggle.nl/632279" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
+        <li><a href="{{ route('occasions.index') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
         <li><a href="{{ url('/tankstation') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Tankstation</a></li>
         <li><a href="{{ url('/taxi-verhuur') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Taxi & Verhuur</a></li>
         <li><a href="{{ url('/over-ons') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Over ons</a></li>

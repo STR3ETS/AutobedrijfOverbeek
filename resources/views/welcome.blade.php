@@ -8,7 +8,8 @@
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://kit.fontawesome.com/4180a39c11.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
     body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
@@ -231,138 +232,19 @@
         </div>
       </div>
 
-      <!-- Cards grid -->
-      <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-        <!-- Card (dupliceer of loop eroverheen in Blade) -->
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4">
-            <p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8">
-            <p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p>
-          </div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
+      @if ($occasions->isNotEmpty())
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          @foreach ($occasions as $occasion)
+            @include('occasions.kaart')
+          @endforeach
         </div>
-
-        <!-- Kopieer bovenstaande card x3 (zoals je had) -->
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4">
-            <p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8">
-            <p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p>
-          </div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
+      @else
+        <div class="w-full rounded-xl bg-gray-100 ring-1 ring-[#eeeeee] px-6 py-12 text-center mb-8">
+          <p class="text-[#0D1821] font-medium opacity-80">Ons aanbod wordt binnenkort weer aangevuld. Zoekt u iets specifieks? Bel ons gerust op <a href="tel:0314381674" class="underline">0314 381 674</a>.</p>
         </div>
+      @endif
 
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4">
-            <p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8">
-            <p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p>
-          </div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base">
-            <p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4">
-            <p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p>
-          </div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8">
-            <p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p>
-          </div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-      </div>
-
-      <!-- Tweede grid (idem) -->
-      <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-        <!-- Herhaal dezelfde 4 kaarten zoals hierboven (je had ze al staan) -->
-        <!-- ... (laat jouw bestaande inhoud hier staan, maar pas aspect/typo/padding aan zoals in eerste 4) ... -->
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4"><p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8"><p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p></div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-
-        <!-- kopie: 3 extra cards -->
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4"><p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8"><p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p></div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4"><p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8"><p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p></div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-
-        <div class="p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee]">
-          <div class="w-full aspect-[4/3] sm:aspect-[1/1] bg-[url(https://media2.taggle.nl/658/6588794/20250415185904674837_35419_org.jpg)] bg-cover bg-center rounded-xl"></div>
-          <h3 class="text-xl sm:text-2xl text-[#0D1821] font-semibold leading-tight mt-4 sm:mt-6">Citroën C3 Aircross</h3>
-          <h3 class="text-sm sm:text-md text-[#0D1821] font-medium leading-tight mb-4 sm:mb-6">1.2 PureTech S&S Shine</h3>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Bouwjaar :</p><p class="text-[#0D1821] font-medium opacity-80">2019</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base"><p class="text-[#0D1821] font-medium opacity-80">Kilometerstand :</p><p class="text-[#0D1821] font-medium opacity-80">88.273</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-3 sm:mb-4"><p class="text-[#0D1821] font-medium opacity-80">Brandstof :</p><p class="text-[#0D1821] font-medium opacity-80">Benzine</p></div>
-          <div class="w-full flex items-center justify-between text-sm sm:text-base mb-5 sm:mb-8"><p class="text-[#0D1821] font-medium opacity-80">Prijs :</p><p class="text-[#0D1821] font-medium opacity-80">€ 13.750</p></div>
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-center w-full px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk occasion</a>
-        </div>
-      </div>
-
-      <a href="https://www.taggle.nl/632279" target="_blank" class="text-center w-full sm:w-auto px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk al onze occasions</a>
+      <a href="{{ route('occasions.index') }}" class="text-center w-full sm:w-auto px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk al onze occasions</a>
     </div>
   </div>
 

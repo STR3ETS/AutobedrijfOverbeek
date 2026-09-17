@@ -7,7 +7,8 @@
     <title>Taxi & Verhuur | Garage Overbeek</title>
     <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <script src="https://kit.fontawesome.com/4180a39c11.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
         body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}

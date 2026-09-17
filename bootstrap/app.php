@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->redirectGuestsTo(fn () => route('beheer.inloggen'));
+        $middleware->redirectUsersTo(fn () => route('beheer.occasions.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

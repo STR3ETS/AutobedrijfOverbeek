@@ -89,7 +89,7 @@
                     <h3 class="text-[18px] font-semibold text-white">Navigatie</h3>
                     <ul class="flex flex-col gap-[0.5rem] opacity-[80%]">
                         <li><a href="/" class="text-[15px] text-white hover:underline">Home</a></li>
-                        <li><a href="https://www.taggle.nl/632279" target="_blank" class="text-[15px] text-white hover:underline">Occasions</a></li>
+                        <li><a href="{{ route('occasions.index') }}" class="text-[15px] text-white hover:underline">Occasions</a></li>
                         <li><a href="{{ url('/over-ons') }}" class="text-[15px] text-white hover:underline">Over ons</a></li>
                         <li><a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="text-[15px] text-white hover:underline">Afspraak maken</a></li>
                     </ul>
