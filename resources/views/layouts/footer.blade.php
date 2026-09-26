@@ -140,4 +140,6 @@
     </div>
 </div>
 
-@include('layouts.stem-popup')
+@unless ($zonderPopup ?? false)
+    @include('layouts.stem-popup')
+@endunless
