@@ -23,7 +23,6 @@ class OccasionRequest extends FormRequest
             'kenteken'       => Kenteken::normaliseer($this->input('kenteken')) ?: null,
             'prijs'          => $getal($this->input('prijs')),
             'kilometerstand' => $getal($this->input('kilometerstand')),
-            'uitgelicht'     => $this->boolean('uitgelicht'),
             'energielabel'   => $this->filled('energielabel') ? strtoupper($this->input('energielabel')) : null,
         ]);
     }
@@ -35,7 +34,6 @@ class OccasionRequest extends FormRequest
         return [
             'kenteken'               => ['nullable', 'string', 'min:4', 'max:8', Rule::unique('occasions', 'kenteken')->ignore($occasion?->id)],
             'status'                 => ['required', Rule::in(array_keys(Occasion::STATUSSEN))],
-            'uitgelicht'             => ['boolean'],
             'merk'                   => ['required', 'string', 'max:60'],
             'model'                  => ['required', 'string', 'max:80'],
             'uitvoering'             => ['nullable', 'string', 'max:120'],

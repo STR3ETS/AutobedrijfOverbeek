@@ -3,8 +3,14 @@
 @section('titel', 'Contact & openingstijden')
 
 @php
-  $invoer = 'w-full rounded-md border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  $invoer = 'w-full rounded-md border px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  $rand = fn (string $sleutel) => $errors->has($sleutel) ? 'border-red-500' : 'border-slate-300';
 @endphp
+
+@push('head')
+  {{-- Zodat de opslaanbalk onderin het veld waar je naartoe tabt niet afdekt --}}
+  <style>html{scroll-padding-bottom:6rem}</style>
+@endpush
 
 @section('inhoud')
   <h1 class="text-3xl font-bold">Contact &amp; openingstijden</h1>
@@ -32,14 +38,16 @@
           ['kvk', 'KVK-nummer', 'text', false, 'Leeg laten om niet te tonen.'],
           ['facebook', 'Facebook-pagina', 'url', false, 'Leeg laten om het Facebook-icoon in de footer te verbergen.'],
           ['afspraak_url', 'Link voor afspraak maken', 'url', true, 'De online planner achter alle knoppen "Afspraak maken".'],
+          ['occasions_url', 'Link naar het occasion-aanbod', 'url', true, 'Het volledige aanbod op Taggle, achter "Occasions" in het menu.'],
         ] as [$veld, $label, $type, $verplicht, $hulp])
           <div>
             <label for="{{ $veld }}" class="block text-sm font-semibold mb-1">{{ $label }}</label>
             <input id="{{ $veld }}" name="{{ $veld }}" type="{{ $type }}" value="{{ old($veld, $gegevens[$veld]) }}" @required($verplicht)
-                   @if ($hulp) aria-describedby="{{ $veld }}-hulp" @endif
-                   class="{{ $invoer }} @error($veld) border-red-500 @enderror">
+                   @error($veld) aria-invalid="true" @enderror
+                   aria-describedby="{{ collect([$hulp ? "$veld-hulp" : null, $errors->has($veld) ? "$veld-fout" : null])->filter()->implode(' ') }}"
+                   class="{{ $invoer }} {{ $rand($veld) }}">
             @if ($hulp) <p id="{{ $veld }}-hulp" class="mt-1 text-xs text-slate-500">{{ $hulp }}</p> @endif
-            @error($veld) <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+            @error($veld) <p id="{{ $veld }}-fout" class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
           </div>
         @endforeach
       </div>
@@ -48,7 +56,7 @@
     @foreach (\App\Support\Bedrijfsgegevens::OPENINGSTIJDEN as $groep => $blok)
       <section class="bg-white rounded-xl ring-1 ring-slate-200 p-4 sm:p-6">
         <h2 class="text-lg font-bold">Openingstijden {{ mb_strtolower($blok) }}</h2>
-        <p class="text-sm text-slate-500 mb-2">Staan alle dagen op gesloten, dan wordt dit blok niet op de website getoond.</p>
+        <p class="text-sm text-slate-500 mb-2">Open tot middernacht? Kies als sluitingstijd 00:00. Staan alle dagen op gesloten, dan wordt dit blok niet op de website getoond.</p>
 
         <div class="divide-y divide-slate-100">
           @foreach (\App\Support\Bedrijfsgegevens::DAGEN as $dag => $naam)
@@ -60,18 +68,20 @@
             @endphp
             <div class="py-3 flex flex-wrap items-center gap-x-4 gap-y-2" data-dag>
               <span class="w-24 font-semibold">{{ $naam }}</span>
-              <select name="{{ $veld }}[status]" aria-label="{{ $naam }}" data-status
-                      class="rounded-md border border-slate-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select name="{{ $veld }}[status]" aria-label="{{ $naam }} ({{ mb_strtolower($blok) }})" data-status
+                      @if ($errors->has("$pad.status")) aria-invalid="true" @endif
+                      class="rounded-md border bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $rand("$pad.status") }}">
                 @foreach (\App\Support\Bedrijfsgegevens::STATUSSEN as $optie => $label)
                   <option value="{{ $optie }}" @selected($status === $optie)>{{ $label }}</option>
                 @endforeach
               </select>
               <span class="flex items-center gap-2" data-tijden @if ($status !== 'open') hidden @endif>
-                <input type="time" name="{{ $veld }}[van]" value="{{ old("$pad.van", $waarde['van']) }}" aria-label="{{ $naam }} open vanaf"
-                       class="rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has("$pad.van") ? 'border-red-500' : 'border-slate-300' }}">
-                <span class="text-slate-400">tot</span>
-                <input type="time" name="{{ $veld }}[tot]" value="{{ old("$pad.tot", $waarde['tot']) }}" aria-label="{{ $naam }} open tot"
-                       class="rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has("$pad.tot") ? 'border-red-500' : 'border-slate-300' }}">
+                @foreach (['van' => 'open vanaf', 'tot' => 'open tot'] as $deel => $omschrijving)
+                  @if ($deel === 'tot') <span class="text-slate-400">tot</span> @endif
+                  <input type="time" name="{{ $veld }}[{{ $deel }}]" value="{{ old("$pad.$deel", $waarde[$deel]) }}" aria-label="{{ $naam }} {{ $omschrijving }} ({{ mb_strtolower($blok) }})"
+                         @if ($errors->has("$pad.$deel")) aria-invalid="true" @endif
+                         class="rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $rand("$pad.$deel") }}">
+                @endforeach
               </span>
               @foreach (['status', 'van', 'tot'] as $deel)
                 @error("$pad.$deel") <p class="basis-full text-sm text-red-600">{{ $message }}</p> @enderror
@@ -84,7 +94,8 @@
           <label for="opmerking-{{ $groep }}" class="block text-sm font-semibold mb-1">Opmerking <span class="font-normal text-slate-500">(optioneel)</span></label>
           <input id="opmerking-{{ $groep }}" name="openingstijden[{{ $groep }}][opmerking]" maxlength="120" placeholder="Bijv. Zon- en feestdagen gesloten"
                  value="{{ old("openingstijden.$groep.opmerking", $gegevens['openingstijden'][$groep]['opmerking']) }}"
-                 class="{{ $invoer }} @error("openingstijden.$groep.opmerking") border-red-500 @enderror">
+                 @error("openingstijden.$groep.opmerking") aria-invalid="true" @enderror
+                 class="{{ $invoer }} {{ $rand("openingstijden.$groep.opmerking") }}">
           @error("openingstijden.$groep.opmerking") <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
         </div>
       </section>
@@ -110,5 +121,12 @@
       status.addEventListener('change', bijwerken);
       bijwerken();
     });
+
+    // Na een mislukte opslag direct naar het eerste foute veld
+    const eersteFout = document.querySelector('[aria-invalid="true"]');
+    if (eersteFout) {
+      eersteFout.focus({ preventScroll: true });
+      eersteFout.scrollIntoView({ block: 'center' });
+    }
   </script>
 @endpush

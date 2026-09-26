@@ -1,6 +1,12 @@
+# Geen directory listings, ook als mod_negotiation ontbreekt. Listings komen alleen
+# van mod_autoindex; zonder die module is deze regel overbodig en wordt hij overgeslagen.
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
+        Options -MultiViews
     </IfModule>
 
     RewriteEngine On
@@ -13,10 +19,39 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # --- Canonieke origin: productie = https://www, lokaal/staging = eigen host ---
+    RewriteCond %{HTTP_HOST} .
+    RewriteRule ^ - [E=CANON:%{REQUEST_SCHEME}://%{HTTP_HOST}]
+    RewriteCond %{HTTP_HOST} ^(www\.)?autobedrijfoverbeek\.nl\.?(:\d+)?$ [NC]
+    RewriteRule ^ - [E=CANON:https://www.autobedrijfoverbeek.nl]
+
+    # --- Oude Jimdo-URL's -> nieuwe URL's (altijd 1 hop: met/zonder slash, http/https, www/kaal) ---
+    RewriteRule ^2e-hands-auto/?$                   %{ENV:CANON}/occasions               [R=301,L,NC]
+    RewriteRule ^onderhoud/?$                       %{ENV:CANON}/diensten/onderhoud      [R=301,L,NC]
+    RewriteRule ^banden-(web)?shop/?$               %{ENV:CANON}/diensten/bandenservice  [R=301,L,NC]
+    RewriteRule ^(verhuur|taxi)/?$                  %{ENV:CANON}/taxi-verhuur            [R=301,L,NC]
+    RewriteRule ^tankstadion/?$                     %{ENV:CANON}/tankstation             [R=301,L,NC]
+    RewriteRule ^about/?$                           %{ENV:CANON}/over-ons                [R=301,L,NC]
+    RewriteRule ^j/privacy/?$                       %{ENV:CANON}/privacy                 [R=301,L,NC]
+    RewriteRule ^sitemap/?$                         %{ENV:CANON}/                        [R=301,L,NC]
+    # /contact/ en /online-agenda/ lopen via "Redirect Trailing Slashes" hieronder (1 hop).
+
+    # --- Oude Jimdo-pagina's zonder opvolger: 410 Gone ---
+    RewriteRule ^(j/legal-guarantee|j/withdrawal|login)/?$  -                            [G,L,NC]
+
+    # --- Kaal domein -> www en http -> https, in dezelfde hop trailing slash weg ---
+    # (alleen voor autobedrijfoverbeek.nl; lokale .test- en staging-hosts blijven ongemoeid)
+    RewriteCond %{HTTP_HOST} ^autobedrijfoverbeek\.nl\.?(:\d+)?$ [NC]
+    RewriteRule ^(.*?)/?$ https://www.autobedrijfoverbeek.nl/$1 [R=301,L]
+    RewriteCond %{HTTP_HOST} ^www\.autobedrijfoverbeek\.nl\.?(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^(.*?)/?$ https://www.autobedrijfoverbeek.nl/$1 [R=301,L]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    RewriteRule ^ %{ENV:CANON}%1 [L,R=301]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d

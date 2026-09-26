@@ -2,10 +2,13 @@
 
 return [
     'accepted'         => ':Attribute moet geaccepteerd worden.',
+    'after'            => ':Attribute moet na :date liggen.',
     'array'            => ':Attribute moet een lijst zijn.',
     'boolean'          => ':Attribute moet ja of nee zijn.',
     'confirmed'        => ':Attribute komt niet overeen met de bevestiging.',
     'date'             => ':Attribute is geen geldige datum.',
+    'date_format'      => ':Attribute moet het formaat :format hebben.',
+    'digits'           => ':Attribute moet uit :digits cijfers bestaan.',
     'email'            => ':Attribute is geen geldig e-mailadres.',
     'exists'           => ':Attribute bestaat niet.',
     'file'             => ':Attribute moet een bestand zijn.',
@@ -27,11 +30,13 @@ return [
         'string'  => ':Attribute moet minimaal :min tekens zijn.',
     ],
     'numeric'          => ':Attribute moet een getal zijn.',
+    'regex'            => ':Attribute heeft een ongeldig formaat.',
     'required'         => ':Attribute is verplicht.',
     'required_without' => ':Attribute is verplicht als :values niet is ingevuld.',
     'string'           => ':Attribute moet tekst zijn.',
     'unique'           => ':Attribute is al in gebruik.',
     'uploaded'         => ':Attribute kon niet geüpload worden.',
+    'url'              => ':Attribute is geen geldige link.',
     'uuid'             => ':Attribute is ongeldig.',
 
     'attributes' => [

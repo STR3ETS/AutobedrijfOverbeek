@@ -4,13 +4,14 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DienstenController;
 use App\Http\Controllers\OccasionsController;
 use App\Http\Controllers\PaginasController;
+use App\Http\Controllers\SeoController;
+use App\Support\Bedrijfsgegevens;
 use App\Http\Controllers\Beheer;
 use App\Models\Occasion;
 
 Route::get('/', function () {
     $occasions = Occasion::zichtbaar()
         ->with('hoofdfoto')
-        ->orderByDesc('uitgelicht')
         ->latest('gepubliceerd_op')
         ->limit(8)
         ->get();
@@ -21,7 +22,15 @@ Route::get('/diensten/{slug}', [DienstenController::class, 'show'])->name('diens
 Route::get('/over-ons',  [PaginasController::class, 'overOns']) ->name('overons');
 Route::get('/tankstation', [PaginasController::class, 'tankstation'])->name('tankstation');
 Route::get('/taxi-verhuur', [PaginasController::class, 'taxiVerhuur'])->name('taxi-verhuur');
+Route::get('/contact', [PaginasController::class, 'contact'])->name('contact');
+Route::get('/privacy', [PaginasController::class, 'privacy'])->name('privacy');
 Route::get('/occasions', [OccasionsController::class, 'index'])->name('occasions.index');
+
+// SEO
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+// Oude Jimdo-pagina met de online planner: door naar de afspraaklink uit het beheer
+Route::get('/online-agenda', fn (Bedrijfsgegevens $bedrijf) => redirect()->away($bedrijf->afspraakUrl()));
 Route::get('/occasions/{occasion}', [OccasionsController::class, 'show'])->name('occasions.show');
 
 /*

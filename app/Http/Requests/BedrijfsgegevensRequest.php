@@ -16,14 +16,16 @@ class BedrijfsgegevensRequest extends FormRequest
     public function rules(): array
     {
         $regels = [
-            'telefoon'     => ['required', 'string', 'max:30', 'regex:/^[0-9+()\s-]+$/'],
-            'email'        => ['required', 'email', 'max:255'],
+            // 8 t/m 15 cijfers, met spaties, haakjes, streepjes en eventueel een + vooraan
+            'telefoon'     => ['required', 'string', 'max:30', 'regex:/^(?=(?:\D*\d){8,15}\D*$)\+?[0-9() -]+$/'],
+            'email'        => ['required', 'email:rfc,filter', 'max:255'],
             'straat'       => ['required', 'string', 'max:100'],
             'postcode'     => ['required', 'string', 'max:10'],
             'plaats'       => ['required', 'string', 'max:60'],
             'kvk'          => ['nullable', 'digits:8'],
             'facebook'     => ['nullable', 'url:https', 'max:255'],
             'afspraak_url' => ['required', 'url:https', 'max:255'],
+            'occasions_url' => ['required', 'url:https', 'max:255'],
         ];
 
         foreach (array_keys(Bedrijfsgegevens::OPENINGSTIJDEN) as $groep) {
@@ -34,7 +36,13 @@ class BedrijfsgegevensRequest extends FormRequest
                 // Tijden tellen alleen als de dag op "open" staat
                 $regels["$pad.status"] = ['required', Rule::in(array_keys(Bedrijfsgegevens::STATUSSEN))];
                 $regels["$pad.van"] = ["exclude_unless:$pad.status,open", 'required', 'date_format:H:i'];
-                $regels["$pad.tot"] = ["exclude_unless:$pad.status,open", 'required', 'date_format:H:i', "after:$pad.van"];
+                $regels["$pad.tot"] = ["exclude_unless:$pad.status,open", 'required', 'date_format:H:i', function (string $attribuut, mixed $tot, \Closure $fail) use ($pad) {
+                    $van = $this->input("$pad.van");
+                    // 00:00 als sluitingstijd betekent open tot middernacht
+                    if (is_string($van) && $tot !== '00:00' && $tot <= $van) {
+                        $fail('De sluitingstijd moet na de openingstijd liggen. Open tot middernacht? Kies 00:00.');
+                    }
+                }];
             }
         }
 
@@ -45,6 +53,7 @@ class BedrijfsgegevensRequest extends FormRequest
     {
         $namen = [
             'afspraak_url' => 'afspraaklink',
+            'occasions_url' => 'link naar het occasion-aanbod',
             'kvk'          => 'KVK-nummer',
             'facebook'     => 'Facebook-pagina',
         ];
@@ -65,9 +74,9 @@ class BedrijfsgegevensRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'telefoon.regex' => 'Het telefoonnummer mag alleen cijfers, spaties, + en - bevatten.',
+            'telefoon.regex' => 'Vul een geldig telefoonnummer in, bijv. 0314 381 674.',
+            'kvk.digits'     => 'Het KVK-nummer bestaat uit 8 cijfers.',
             '*.url'          => 'Vul een volledige link in die begint met https://.',
-            'openingstijden.*.dagen.*.tot.after' => 'De sluitingstijd moet na de openingstijd liggen.',
         ];
     }
 }

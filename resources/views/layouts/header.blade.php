@@ -5,7 +5,8 @@
   </a>
 
   {{-- Desktop navigatie --}}
-  <ul class="hidden lg:flex items-center gap-[3rem] font-semibold">
+  <nav aria-label="Hoofdmenu" class="hidden lg:block">
+  <ul class="flex items-center gap-[3rem] font-semibold">
     <li>
       <a href="{{ url('/') }}" class="text-[15px] text-white hover:underline">Home</a>
     </li>
@@ -17,7 +18,8 @@
         <i class="fa-solid fa-caret-down fa-xs" style="color:#ffffff;"></i>
       </a>
 
-      <div class="absolute left-0 top-full pt-6 -mt-1.5 hidden group-hover:block z-50">
+      {{-- Ook met het toetsenbord te openen (focus-within) --}}
+      <div class="absolute left-0 top-full pt-6 -mt-1.5 hidden group-hover:block group-focus-within:block z-50">
         <ul class="bg-white overflow-hidden p-2 rounded-md shadow-lg text-black w-[540px] grid grid-cols-2">
           <li><a href="{{ route('diensten.show','apk') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">APK-keuring</a></li>
           <li><a href="{{ route('diensten.show','onderhoud') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Kleine of grote onderhoudsbeurt</a></li>
@@ -47,7 +49,7 @@
     </li>
 
     <li>
-      <a href="{{ route('occasions.index') }}" class="text-[15px] text-white hover:underline">Occasions</a>
+      <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Occasions</a>
     </li>
     <li>
       <a href="{{ url('/tankstation') }}" class="text-[15px] text-white hover:underline">Tankstation</a>
@@ -62,6 +64,7 @@
       <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Afspraak maken</a>
     </li>
   </ul>
+  </nav>
 
   {{-- Hamburger (mobiel) --}}
   <button
@@ -139,10 +142,11 @@
           </ul>
         </li>
 
-        <li><a href="{{ route('occasions.index') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
+        <li><a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
         <li><a href="{{ url('/tankstation') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Tankstation</a></li>
         <li><a href="{{ url('/taxi-verhuur') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Taxi & Verhuur</a></li>
         <li><a href="{{ url('/over-ons') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Over ons</a></li>
+        <li><a href="{{ route('contact') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Contact</a></li>
         <li><a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Afspraak maken</a></li>
       </ul>
     </nav>

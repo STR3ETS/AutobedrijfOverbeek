@@ -227,14 +227,6 @@
             @endforeach
           </fieldset>
 
-          <label class="flex items-start gap-3 mb-5 cursor-pointer">
-            <input type="checkbox" name="uitgelicht" value="1" class="mt-1 size-4 accent-blue-600" @checked(old('uitgelicht', $occasion->uitgelicht))>
-            <span>
-              <span class="block font-semibold">Uitgelicht</span>
-              <span class="block text-xs text-slate-500">Bovenaan tonen op de homepage</span>
-            </span>
-          </label>
-
           <button type="submit" class="opslaan-knop hidden lg:flex w-full items-center justify-center gap-2 rounded-md bg-blue-500 hover:bg-blue-600 disabled:bg-slate-300 disabled:cursor-wait transition text-white font-semibold py-3">
             <i class="fa-solid fa-floppy-disk"></i> <span>{{ $bestaat ? 'Wijzigingen opslaan' : 'Occasion opslaan' }}</span>
           </button>

@@ -14,44 +14,19 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ $titel }} | Occasions | Autobedrijf Overbeek</title>
-  <meta name="description" content="{{ $beschrijving }}">
-  @if ($occasion->status === 'concept') <meta name="robots" content="noindex, nofollow"> @endif
-  <link rel="canonical" href="{{ route('occasions.show', $occasion) }}">
-  <meta property="og:type" content="product">
-  <meta property="og:title" content="{{ $titel }}">
-  <meta property="og:description" content="{{ $beschrijving }}">
-  @if ($occasion->fotos->isNotEmpty()) <meta property="og:image" content="{{ url($occasion->fotos->first()->url()) }}"> @endif
-  <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
-  <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
-    body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
-  </style>
-  <script type="application/ld+json">
-    {!! json_encode(array_filter([
-        '@context' => 'https://schema.org',
-        '@type' => 'Car',
-        'name' => $titel,
-        'brand' => ['@type' => 'Brand', 'name' => $occasion->merk],
-        'model' => $occasion->model,
-        'vehicleModelDate' => $occasion->bouwjaar ? (string) $occasion->bouwjaar : null,
-        'fuelType' => $occasion->brandstof,
-        'color' => $occasion->kleur,
-        'mileageFromOdometer' => $occasion->kilometerstand !== null ? ['@type' => 'QuantitativeValue', 'value' => $occasion->kilometerstand, 'unitCode' => 'KMT'] : null,
-        'image' => $occasion->fotos->map(fn ($foto) => url($foto->url()))->all() ?: null,
-        'offers' => $occasion->prijs ? [
-            '@type' => 'Offer',
-            'price' => $occasion->prijs,
-            'priceCurrency' => 'EUR',
-            'availability' => $occasion->status === 'te_koop' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
-        ] : null,
-    ]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
-  </script>
+  @include('layouts.head', [
+      'titel' => $titel.($occasion->bouwjaar ? " ({$occasion->bouwjaar})" : '').' te koop | Autobedrijf Overbeek',
+      'beschrijving' => $beschrijving,
+      // Concept: nooit indexeren. Verkocht: pagina blijft werken, maar hoort niet meer in Google.
+      'robots' => match ($occasion->status) { 'concept' => 'noindex, nofollow', 'verkocht' => 'noindex, follow', default => null },
+      'canonical' => \App\Support\Seo::url(route('occasions.show', $occasion, false)),
+      'ogType' => 'product',
+      'afbeelding' => $occasion->fotos->isNotEmpty() ? \App\Support\Seo::url($occasion->fotos->first()->url()) : null,
+      'schema' => [
+        \App\Support\GestructureerdeData::occasion($occasion, $titel, \App\Support\Seo::url(route('occasions.show', $occasion, false))),
+        \App\Support\GestructureerdeData::kruimelpad(['Home' => \App\Support\Seo::url('/'), 'Occasions' => \App\Support\Seo::url('/occasions'), $occasion->titel() => \App\Support\Seo::url(route('occasions.show', $occasion, false))]),
+      ],
+    ])
 </head>
 <body class="bg-[#0D1821]">
   @include('layouts.header')

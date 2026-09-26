@@ -2,19 +2,10 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taxi & Verhuur | Autobedrijf Overbeek</title>
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
-    <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
-        body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
-        @keyframes pulse-green{0%{transform:scale(1);background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-        .pulse{animation:pulse-green 2s infinite;background-color:#22c55e}
-    </style>
+    @include('layouts.head', [
+        'titel' => 'Taxi & busverhuur in Hummelo | Autobedrijf Overbeek',
+        'beschrijving' => 'Taxi-, rolstoel- en luchthavenvervoer vanuit Hummelo. Of huur een bedrijfsauto (vanaf € 75 per dag) of een bus (vanaf € 100 per dag). Bel om te reserveren.',
+      ])
 </head>
 <body class="bg-[#0D1821]">
 

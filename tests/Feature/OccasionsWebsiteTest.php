@@ -27,6 +27,15 @@ class OccasionsWebsiteTest extends TestCase
         $this->get('/occasions?merk=Toyota')->assertOk()->assertSee('Toyota Yaris')->assertDontSee('Citroën C3 Aircross');
     }
 
+    public function test_occasions_in_het_menu_gaat_naar_taggle(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('href="https://www.taggle.nl/632279" target="_blank" rel="noopener"', false)
+            ->assertDontSee('href="'.route('occasions.index').'"', false);
+
+        $this->get('/over-ons')->assertOk()->assertDontSee('href="'.route('occasions.index').'"', false);
+    }
+
     public function test_detailpagina(): void
     {
         $occasion = Occasion::create([

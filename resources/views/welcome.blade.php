@@ -1,21 +1,10 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Autobedrijf Overbeek - Sinds 1957</title>
-  <link rel="icon" type="image/x-icon" href="assets/favicon.png">
-  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
-  <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
-    body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
-    @keyframes pulse-green{0%{transform:scale(1);background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-    .pulse{animation:pulse-green 2s infinite;background-color:#22c55e}
-  </style>
+  @include('layouts.head', [
+      'titel' => 'Autobedrijf Overbeek Hummelo | APK, onderhoud & tankstation',
+      'beschrijving' => 'Familiebedrijf aan de Dorpsstraat in Hummelo voor APK, onderhoud en reparatie, occasions, tankstation, taxi en verhuur. BOVAG- en RDW-erkend.',
+    ])
 </head>
 <body class="bg-[#0D1821]">
   <!-- Chat bubble -->
@@ -209,10 +198,10 @@
         <p class="text-sm sm:text-base text-white/90 mb-3">Autobedrijf Overbeek is een echt familiebedrijf, al drie generaties actief in Hummelo. Wij staan voor persoonlijke service, eerlijke prijzen en jarenlange vakkennis.</p>
         <p class="text-sm sm:text-base text-white/90 mb-3">Of het nu gaat om onderhoud, APK of een betrouwbare occasion. Wij helpen u graag verder.</p>
         <p class="text-sm sm:text-base text-white font-semibold border-l-2 border-[#2b7fff] pl-4 mb-3 italic">"We behandelen elke klant alsof het familie is."</p>
-        <p class="text-sm sm:text-base text-white/90 mb-6 md:mb-10">{{ $bedrijf->straat() }} – {{ $bedrijf->plaats() }}</p>
+        <p class="text-sm sm:text-base text-white/90 mb-6 md:mb-10">{{ $bedrijf->straat() }}, {{ $bedrijf->plaats() }}</p>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6">
           <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-full sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 text-center">Plan een afspraak in</a>
-          <a href="#" class="w-full sm:w-auto text-center px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D182195] transition text-white font-semibold text-[15px] py-3">Over Autobedrijf Overbeek</a>
+          <a href="{{ route('overons') }}" class="w-full sm:w-auto text-center px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D182195] transition text-white font-semibold text-[15px] py-3">Over Autobedrijf Overbeek</a>
         </div>
       </div>
     </div>
@@ -244,7 +233,7 @@
         </div>
       @endif
 
-      <a href="{{ route('occasions.index') }}" class="text-center w-full sm:w-auto px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk al onze occasions</a>
+      <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-center w-full sm:w-auto px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk al onze occasions</a>
     </div>
   </div>
 

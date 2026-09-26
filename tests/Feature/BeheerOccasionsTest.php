@@ -86,7 +86,7 @@ class BeheerOccasionsTest extends TestCase
         $this->get('/beheer/occasions')->assertOk()->assertSee('Volkswagen Golf')->assertSee('AB-123-C');
         $this->get('/beheer/occasions?status=verkocht')->assertOk()->assertDontSee('Volkswagen Golf');
         $this->get('/beheer/occasions?zoek=ab-123')->assertOk()->assertSee('Volkswagen Golf');
-        $this->get('/beheer/occasions/nieuw')->assertOk()->assertSee('Gegevens ophalen');
+        $this->get('/beheer/occasions/nieuw')->assertOk()->assertSee('Gegevens ophalen')->assertDontSee('Uitgelicht');
         $this->get(route('beheer.occasions.edit', $occasion))->assertOk()->assertSee('Wijzigingen opslaan');
         $this->get('/beheer/gebruikers')->assertOk();
     }

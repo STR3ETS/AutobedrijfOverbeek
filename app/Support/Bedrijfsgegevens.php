@@ -65,6 +65,7 @@ class Bedrijfsgegevens
             'kvk'          => '09025949',
             'facebook'     => 'https://www.facebook.com/autobedrijfoverbeek',
             'afspraak_url' => 'https://www.plan-it-online.com/frontend?ID=1496',
+            'occasions_url' => 'https://www.taggle.nl/632279',
             'openingstijden' => [
                 'werkplaats' => [
                     'dagen'     => $week($werkdagen('07:30', '18:00', ['ma', 'di', 'wo', 'do', 'vr']) + ['za' => ['07:30', '15:00']]),
@@ -145,6 +146,12 @@ class Bedrijfsgegevens
         return $this->alles()['afspraak_url'];
     }
 
+    /** Het volledige occasion-aanbod op Taggle. */
+    public function occasionsUrl(): string
+    {
+        return $this->alles()['occasions_url'];
+    }
+
     public function routeUrl(): string
     {
         return 'https://maps.google.com/?q='.urlencode("{$this->straat()}, {$this->postcode()} {$this->plaats()}");
@@ -221,12 +228,14 @@ class Bedrijfsgegevens
 
     private function tijden(array $dag): string
     {
-        $uur = fn (string $tijd) => ltrim(substr($tijd, 0, 2), '0') ?: '0';
+        $tijd = fn (string $tijd) => (ltrim(substr($tijd, 0, 2), '0') ?: '0').substr($tijd, 2, 3);
+        // sluitingstijd 00:00 = open tot middernacht
+        $tot = $dag['tot'] === '00:00' ? '24:00' : ($dag['tot'] ?? '');
 
         return match ($dag['status']) {
             'gesloten' => 'Gesloten',
             '24uur'    => '24 uur geopend',
-            default    => $uur($dag['van']).substr($dag['van'], 2, 3).' – '.$uur($dag['tot']).substr($dag['tot'], 2, 3),
+            default    => $tijd($dag['van']).' – '.$tijd($tot),
         };
     }
 

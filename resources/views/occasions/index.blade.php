@@ -1,18 +1,10 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Occasions | Autobedrijf Overbeek</title>
-  <meta name="description" content="Bekijk het actuele occasion-aanbod van Autobedrijf Overbeek in Hummelo. Gecontroleerd, rijklaar en inclusief garantie.">
-  <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
-  <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
-    body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
-  </style>
+  @include('layouts.head', [
+      'titel' => 'Occasions te koop in Hummelo | Autobedrijf Overbeek',
+      'beschrijving' => 'Bekijk de actuele occasions van Autobedrijf Overbeek in Hummelo, met foto\'s, specificaties en vraagprijs. Bel ons over een auto die u zoekt.',
+    ])
 </head>
 <body class="bg-[#0D1821]">
   @include('layouts.header')

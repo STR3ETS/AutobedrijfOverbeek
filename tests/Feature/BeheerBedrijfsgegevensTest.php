@@ -65,6 +65,7 @@ class BeheerBedrijfsgegevensTest extends TestCase
             'telefoon'     => '0314 999 888',
             'email'        => 'balie@example.nl',
             'afspraak_url' => 'https://example.nl/afspraak',
+            'occasions_url' => 'https://www.taggle.nl/123456',
             'openingstijden' => [
                 // tijden van een gesloten dag worden genegeerd, ook als ze nog zijn meegestuurd
                 'werkplaats'           => ['dagen' => ['za' => $gesloten], 'opmerking' => 'Op feestdagen gesloten'],
@@ -77,6 +78,8 @@ class BeheerBedrijfsgegevensTest extends TestCase
             ->assertSee('0314 999 888')
             ->assertSee('mailto:balie@example.nl', false)
             ->assertSee('https://example.nl/afspraak', false)
+            ->assertSee('https://www.taggle.nl/123456', false)
+            ->assertDontSee('taggle.nl/632279')
             ->assertDontSee('0314 381 674')
             ->assertDontSee('plan-it-online.com')
             ->assertDontSee('Za: 7:30 – 15:00')
@@ -90,6 +93,17 @@ class BeheerBedrijfsgegevensTest extends TestCase
             ->assertSee('24 uur geopend');
 
         $this->get('/diensten/apk')->assertOk()->assertSee('https://example.nl/afspraak', false);
+    }
+
+    public function test_open_tot_middernacht_kan_met_00_00(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->put('/beheer/bedrijfsgegevens', $this->formulier([
+            'openingstijden' => ['tankstation_onbemand' => ['dagen' => ['wo' => ['status' => 'open', 'van' => '06:00', 'tot' => '00:00']]]],
+        ]))->assertSessionHasNoErrors();
+
+        $this->get('/tankstation')->assertOk()->assertSee('Onbemand')->assertSee('6:00 – 24:00');
     }
 
     public function test_lege_facebook_en_kvk_worden_niet_getoond(): void
@@ -107,9 +121,10 @@ class BeheerBedrijfsgegevensTest extends TestCase
         $maandag = 'openingstijden.werkplaats.dagen.ma';
 
         $this->from('/beheer/bedrijfsgegevens')->put('/beheer/bedrijfsgegevens', $this->formulier([
-            'email'        => 'geen-mailadres',
+            'email'        => 'info@autobedrijf',
             'afspraak_url' => 'http://onveilig.nl',
-            'telefoon'     => 'bel ons',
+            'telefoon'     => '---',
+            'kvk'          => '0902594',
             'openingstijden' => [
                 'werkplaats'         => ['dagen' => ['ma' => ['van' => null], 'di' => ['van' => '18:00', 'tot' => '08:00']]],
                 'tankstation_bemand' => ['dagen' => ['wo' => ['status' => 'soms']]],
@@ -118,8 +133,9 @@ class BeheerBedrijfsgegevensTest extends TestCase
             ->assertRedirect('/beheer/bedrijfsgegevens')
             ->assertSessionHasErrors([
                 'email', 'afspraak_url', 'telefoon',
+                'kvk' => 'Het KVK-nummer bestaat uit 8 cijfers.',
                 "$maandag.van",
-                'openingstijden.werkplaats.dagen.di.tot' => 'De sluitingstijd moet na de openingstijd liggen.',
+                'openingstijden.werkplaats.dagen.di.tot' => 'De sluitingstijd moet na de openingstijd liggen. Open tot middernacht? Kies 00:00.',
                 'openingstijden.tankstation_bemand.dagen.wo.status',
             ]);
 

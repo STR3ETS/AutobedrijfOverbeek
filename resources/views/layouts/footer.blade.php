@@ -67,7 +67,7 @@
         <h2 class="text-4xl text-white font-bold">Plan uw afspraak eenvoudig online.</h2>
         <p class="text-base text-white font-medium opacity-80 lg:max-w-[600px] w-full mb-4">Maak snel en gemakkelijk een afspraak via onze online planner en profiteer van de uitstekende service van Autobedrijf Overbeek. Wij staan klaar om u en uw auto de beste zorg te bieden!</p>
         <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-fit px-[2rem] rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-[0.75rem] cursor-pointer">Afspraak inplannen</a>
-        <img src="/assets/man.png" class="hidden lg:block max-w-[60%] lg:max-w-[300px] absolute z-[1] lg:right-0 bottom-0">
+        <img src="/assets/man.png" alt="" class="hidden lg:block max-w-[60%] lg:max-w-[300px] absolute z-[1] lg:right-0 bottom-0">
     </div>
 </div>
 <div class="w-full h-auto bg-[#0D1821]">
@@ -91,9 +91,13 @@
                     <h3 class="text-[18px] font-semibold text-white">Navigatie</h3>
                     <ul class="flex flex-col gap-[0.5rem] opacity-[80%]">
                         <li><a href="/" class="text-[15px] text-white hover:underline">Home</a></li>
-                        <li><a href="{{ route('occasions.index') }}" class="text-[15px] text-white hover:underline">Occasions</a></li>
+                        <li><a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Occasions</a></li>
+                        <li><a href="{{ route('diensten.show', 'apk') }}" class="text-[15px] text-white hover:underline">APK &amp; werkplaats</a></li>
+                        <li><a href="{{ route('tankstation') }}" class="text-[15px] text-white hover:underline">Tankstation</a></li>
+                        <li><a href="{{ route('taxi-verhuur') }}" class="text-[15px] text-white hover:underline">Taxi &amp; verhuur</a></li>
                         <li><a href="{{ url('/over-ons') }}" class="text-[15px] text-white hover:underline">Over ons</a></li>
-                        <li><a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="text-[15px] text-white hover:underline">Afspraak maken</a></li>
+                        <li><a href="{{ route('contact') }}" class="text-[15px] text-white hover:underline">Contact</a></li>
+                        <li><a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Afspraak maken</a></li>
                     </ul>
                 </div>
                 <div class="w-fit h-full flex flex-col gap-[1rem]">
@@ -129,8 +133,9 @@
             </div>
         </div>
         <div class="w-full h-[1px] bg-white opacity-10 my-[2rem]"></div>
-        <div class="w-full flex items-center justify-between">
-            <p class="text-white text-[12px] font-semibold opacity-50">Een website in samenwerking met <a href="https://www.halfmanmedia.nl" target="_blank">HalfmanMedia</a></p>
+        <div class="w-full flex flex-wrap items-center justify-between gap-3">
+            <p class="text-white text-[12px] font-semibold opacity-50">Een website in samenwerking met <a href="https://www.halfmanmedia.nl" target="_blank" rel="noopener">HalfmanMedia</a></p>
+            <a href="{{ route('privacy') }}" class="text-white text-[12px] font-semibold opacity-50 hover:opacity-80 hover:underline">Privacyverklaring</a>
         </div>
     </div>
 </div>

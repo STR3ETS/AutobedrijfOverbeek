@@ -7,11 +7,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>@yield('titel', 'Beheer') | Autobedrijf Overbeek</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <script src="/js/tailwindcss-browser-4.3.3.js"></script>
   <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
     body{font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}
     .kenteken-plaat{background:#f7c600;font-family:'Kenteken','Arial Narrow',Arial,sans-serif;letter-spacing:.08em}
   </style>
@@ -47,7 +47,7 @@
             <i class="fa-solid {{ $item['icoon'] }} w-5 text-center"></i> {{ $item['label'] }}
           </a>
         @endforeach
-        <a href="{{ url('/occasions') }}" target="_blank" class="flex items-center gap-3 rounded-md px-3 py-2.5 font-medium text-white/70 hover:text-white hover:bg-white/5 transition">
+        <a href="{{ url('/') }}" target="_blank" class="flex items-center gap-3 rounded-md px-3 py-2.5 font-medium text-white/70 hover:text-white hover:bg-white/5 transition">
           <i class="fa-solid fa-arrow-up-right-from-square w-5 text-center"></i> Bekijk website
         </a>
 

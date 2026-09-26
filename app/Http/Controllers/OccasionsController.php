@@ -28,7 +28,7 @@ class OccasionsController extends Controller
                 'prijs-hoog' => $q->orderByDesc('prijs'),
                 'km-laag'    => $q->orderByRaw('kilometerstand is null')->orderBy('kilometerstand'),
                 'bouwjaar'   => $q->orderByDesc('bouwjaar'),
-                default      => $q->orderByDesc('uitgelicht')->orderByDesc('gepubliceerd_op'),
+                default      => $q->orderByDesc('gepubliceerd_op'),
             })
             ->get();
 

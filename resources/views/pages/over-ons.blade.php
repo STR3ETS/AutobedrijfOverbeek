@@ -2,19 +2,10 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Over ons | Autobedrijf Overbeek</title>
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
-    <link rel="stylesheet" href="/fontawesome/css/solid.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
-        body{font-family:'Inter Tight';margin:0;padding:0;box-sizing:border-box}
-        @keyframes pulse-green{0%{transform:scale(1);background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7)}70%{transform:scale(1.05);box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-        .pulse{animation:pulse-green 2s infinite;background-color:#22c55e}
-    </style>
+    @include('layouts.head', [
+        'titel' => 'Over ons: familiebedrijf in Hummelo | Autobedrijf Overbeek',
+        'beschrijving' => 'Autobedrijf Overbeek is een familiebedrijf aan de Dorpsstraat in Hummelo. Maak kennis met onze werkplaats, occasions, tankstation en taxi & verhuur.',
+      ])
 </head>
 <body class="bg-[#0D1821]">
 
@@ -62,10 +53,10 @@
                     Of het nu gaat om APK, onderhoud, aircoservice of storingsdiagnose: we denken met u mee en houden u mobiel. Ons team kent korte lijnen en geeft eerlijk advies.
                 </p>
                 <p class="text-white font-semibold border-l-2 border-[#2b7fff] pl-4 italic mb-4">"We behandelen elke klant alsof het familie is."</p>
-                <p class="text-white/90 mb-8">{{ $bedrijf->straat() }} – {{ $bedrijf->plaats() }}</p>
+                <p class="text-white/90 mb-8">{{ $bedrijf->straat() }}, {{ $bedrijf->plaats() }}</p>
                 <div class="flex flex-wrap gap-3">
                     <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Plan een afspraak in</a>
-                    <a href="{{ route('occasions.index') }}" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk occasions</a>
+                    <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk occasions</a>
                 </div>
             </div>
         </div>

@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Inloggen | Autobedrijf Overbeek</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
-  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <script src="/js/tailwindcss-browser-4.3.3.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap');
     body{font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}
   </style>
 </head>

@@ -26,7 +26,7 @@ class Occasion extends Model
     public const TRANSMISSIES = ['Handgeschakeld', 'Automaat'];
 
     protected $fillable = [
-        'kenteken', 'status', 'uitgelicht',
+        'kenteken', 'status',
         'merk', 'model', 'uitvoering', 'bouwjaar', 'datum_eerste_toelating',
         'brandstof', 'transmissie', 'carrosserie', 'kleur',
         'aantal_deuren', 'aantal_zitplaatsen', 'vermogen_kw', 'cilinderinhoud', 'aantal_cilinders',
@@ -37,7 +37,6 @@ class Occasion extends Model
     protected function casts(): array
     {
         return [
-            'uitgelicht'             => 'boolean',
             'datum_eerste_toelating' => 'date',
             'apk_tot'                => 'date',
             'rdw_data'               => 'array',
