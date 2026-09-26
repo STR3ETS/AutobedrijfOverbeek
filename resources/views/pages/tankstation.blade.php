@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tankstation | Garage Overbeek</title>
+    <title>Tankstation | Autobedrijf Overbeek</title>
     <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
@@ -35,7 +35,7 @@
                 <div class="max-w-[1400px] mx-auto h-full flex flex-col justify-end md:justify-center px-4 pb-10 md:pb-0">
                     <h1 class="text-3xl md:text-5xl text-white font-bold mb-4 md:mb-6 max-w-[34rem]">Tankstation Overbeek</h1>
                     <p class="text-sm md:text-base text-white/80 font-medium max-w-[34rem]">
-                        Altijd scherpe brandstofprijzen, 6 dagen per week geopend. Snel en gemakkelijk tanken in Hummelo.
+                        Altijd scherpe brandstofprijzen{{ $tankdagen ? ", $tankdagen geopend" : '' }}. Snel en gemakkelijk tanken in Hummelo.
                     </p>
                 </div>
             </div>
@@ -49,46 +49,41 @@
                 <h2 class="text-2xl md:text-4xl text-white font-bold mb-2">Tanken bij Overbeek</h2>
                 <h3 class="text-base md:text-xl text-[#2b7fff] font-semibold mb-4 md:mb-6">Voordelig tanken in Hummelo</h3>
                 <p class="text-white/90 leading-relaxed mb-3">
-                    Ons tankstation is gelegen aan de Dorpsstraat in Hummelo en biedt scherpe brandstofprijzen voor zowel benzine als diesel. Snel tanken zonder lange wachttijden, zes dagen per week.
+                    Ons tankstation is gelegen aan de Dorpsstraat in Hummelo en biedt scherpe brandstofprijzen voor zowel benzine als diesel. Snel tanken zonder lange wachttijden{{ $tankdagen ? ", $tankdagen" : '' }}.
                 </p>
                 <p class="text-white/90 leading-relaxed mb-3">
                     Of u nu klant bent van onze werkplaats of gewoon voordelig wilt tanken in de regio: u bent van harte welkom.
                 </p>
                 <p class="text-white/90 leading-relaxed mb-6">
-                    Dorpsstraat 4 – 6999 AC Hummelo
+                    {{ $bedrijf->straat() }} – {{ $bedrijf->postcode() }} {{ $bedrijf->plaats() }}
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="tel:0314381674" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Bel ons</a>
-                    <a href="https://maps.google.com/?q=Dorpsstraat+4+Hummelo" target="_blank" rel="noopener" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Route plannen</a>
+                    <a href="{{ $bedrijf->telefoonLink() }}" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Bel ons</a>
+                    <a href="{{ $bedrijf->routeUrl() }}" target="_blank" rel="noopener" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Route plannen</a>
                 </div>
             </div>
 
             <div class="w-full lg:w-1/2">
                 <div class="bg-[#142533] rounded-xl p-6 md:p-8">
                     <h3 class="text-xl md:text-2xl text-white font-bold mb-6">Openingstijden tankstation</h3>
-                    <ul class="flex flex-col gap-3">
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Maandag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Dinsdag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Woensdag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Donderdag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Vrijdag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white border-b border-white/10 pb-3">
-                            <span>Zaterdag</span><span class="font-semibold">7:30 – 19:00</span>
-                        </li>
-                        <li class="flex justify-between text-white/50 italic">
-                            <span>Zondag &amp; feestdagen</span><span>Gesloten</span>
-                        </li>
-                    </ul>
+                    <div class="flex flex-col gap-8">
+                        @foreach (['tankstation_bemand' => 'Bemand', 'tankstation_onbemand' => 'Onbemand'] as $groep => $label)
+                            @continue(! $bedrijf->toonOpeningstijden($groep))
+                            <div>
+                                <h4 class="text-sm uppercase tracking-wide text-white/60 font-semibold mb-3">{{ $label }}</h4>
+                                <ul class="flex flex-col gap-3">
+                                    @foreach ($bedrijf->openingstijden($groep) as $dag)
+                                        <li class="flex justify-between {{ $dag['status'] === 'gesloten' ? 'text-white/50 italic' : 'text-white' }} {{ $loop->last ? '' : 'border-b border-white/10 pb-3' }}">
+                                            <span>{{ $dag['dag'] }}</span><span @class(['font-semibold' => $dag['status'] !== 'gesloten'])>{{ $dag['tijden'] }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                                @if ($bedrijf->opmerking($groep))
+                                    <p class="text-white/50 italic text-sm mt-3">{{ $bedrijf->opmerking($groep) }}</p>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>

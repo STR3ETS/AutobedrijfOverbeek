@@ -16,7 +16,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ $titel }} | Occasions | Garage Overbeek</title>
+  <title>{{ $titel }} | Occasions | Autobedrijf Overbeek</title>
   <meta name="description" content="{{ $beschrijving }}">
   @if ($occasion->status === 'concept') <meta name="robots" content="noindex, nofollow"> @endif
   <link rel="canonical" href="{{ route('occasions.show', $occasion) }}">
@@ -137,10 +137,10 @@
             @endif
 
             <div class="flex flex-col gap-3">
-              <a href="tel:0314381674" class="flex items-center justify-center gap-2 px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">
-                <i class="fa-solid fa-phone"></i> Bel 0314 381 674
+              <a href="{{ $bedrijf->telefoonLink() }}" class="flex items-center justify-center gap-2 px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">
+                <i class="fa-solid fa-phone"></i> Bel {{ $bedrijf->telefoon() }}
               </a>
-              <a href="mailto:info@autobedrijfoverbeek.nl?subject={{ $mailOnderwerp }}" class="flex items-center justify-center gap-2 px-6 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px] py-3">
+              <a href="mailto:{{ $bedrijf->email() }}?subject={{ $mailOnderwerp }}" class="flex items-center justify-center gap-2 px-6 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px] py-3">
                 <i class="fa-solid fa-envelope"></i> Mail over deze auto
               </a>
             </div>

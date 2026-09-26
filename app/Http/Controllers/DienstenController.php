@@ -20,7 +20,7 @@ class DienstenController extends Controller
         'apk' => [
             'title'     => 'APK-keuring',
             'video'     => '/assets/hero-bg-apk.mp4',
-            'intro'     => 'De APK (Algemene Periodieke Keuring) is wettelijk verplicht en zorgt dat jouw auto veilig en milieuvriendelijk blijft. Bij Garage Overbeek voeren we de keuring snel en vakkundig uit.',
+            'intro'     => 'De APK (Algemene Periodieke Keuring) is wettelijk verplicht en zorgt dat jouw auto veilig en milieuvriendelijk blijft. Bij Autobedrijf Overbeek voeren we de keuring snel en vakkundig uit.',
             'wat_title' => "Wat controleren we\n tijdens de APK?",
             'wat_intro' => 'Tijdens de APK-keuring controleren we jouw auto op alle essentiële punten voor veiligheid en milieuvriendelijkheid. Zo weet je zeker dat je weer veilig de weg op kunt.',
             'stappen'   => [
@@ -225,7 +225,6 @@ class DienstenController extends Controller
         return view('diensten.show', [
             'slug'   => $slug,
             'dienst' => $dienst,
-            'plan_it_url' => 'https://www.plan-it-online.com/frontend?ID=1496',
         ]);
     }
 }

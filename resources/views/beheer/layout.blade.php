@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="robots" content="noindex, nofollow">
-  <title>@yield('titel', 'Beheer') | Garage Overbeek</title>
+  <title>@yield('titel', 'Beheer') | Autobedrijf Overbeek</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
@@ -23,7 +23,7 @@
     <aside class="bg-[#0D1821] text-white lg:w-64 lg:shrink-0 lg:min-h-dvh lg:sticky lg:top-0 lg:h-dvh flex flex-col">
       <div class="flex items-center justify-between px-4 py-3 lg:px-6 lg:py-6">
         <a href="{{ route('beheer.occasions.index') }}" class="flex items-center gap-3">
-          <img src="/assets/logo-overbeek.png" alt="Garage Overbeek" class="h-8 lg:h-10">
+          <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="h-8 lg:h-10">
         </a>
         <button type="button" id="menuKnop" class="lg:hidden p-2 -mr-2 rounded-md hover:bg-white/10" aria-label="Menu" aria-expanded="false" aria-controls="beheerMenu">
           <i class="fa-solid fa-bars fa-lg"></i>
@@ -37,6 +37,7 @@
         @php
           $menu = [
             ['route' => 'beheer.occasions.index', 'actief' => 'beheer.occasions.*', 'icoon' => 'fa-car', 'label' => 'Occasions'],
+            ['route' => 'beheer.bedrijfsgegevens.edit', 'actief' => 'beheer.bedrijfsgegevens.*', 'icoon' => 'fa-clock', 'label' => 'Contact & openingstijden'],
             ['route' => 'beheer.gebruikers.index', 'actief' => 'beheer.gebruikers.*', 'icoon' => 'fa-users', 'label' => 'Gebruikers'],
           ];
         @endphp

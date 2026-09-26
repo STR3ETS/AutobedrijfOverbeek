@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Garage Overbeek - Sinds 1957</title>
+  <title>Autobedrijf Overbeek - Sinds 1957</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -42,7 +42,7 @@
             {{ $dienst['intro'] }}
           </p>
           <div>
-            <a href="{{ $plan_it_url }}" target="_blank"
+            <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank"
                class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">
               Afspraak inplannen
             </a>
@@ -88,7 +88,7 @@
         @endforeach
 
         {{-- CTA tile --}}
-        <a href="{{ $plan_it_url }}" target="_blank"
+        <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank"
            class="bg-blue-500 rounded-xl p-4 md:p-5 hover:bg-blue-600 transition text-white flex flex-col justify-center">
           <h3 class="font-semibold text-base md:text-lg">Afspraak maken?</h3>
           <p class="opacity-90 text-sm mt-1">Plan binnen 1 minuut jouw afspraak in via onze online tool!</p>

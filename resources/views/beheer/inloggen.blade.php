@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Inloggen | Garage Overbeek</title>
+  <title>Inloggen | Autobedrijf Overbeek</title>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <style>
@@ -14,7 +14,7 @@
 </head>
 <body class="bg-[#0D1821] min-h-dvh flex items-center justify-center px-4 py-10 antialiased">
   <div class="w-full max-w-sm">
-    <img src="/assets/logo-overbeek.png" alt="Garage Overbeek" class="h-12 mx-auto mb-8">
+    <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="h-12 mx-auto mb-8">
 
     <form method="POST" action="{{ route('beheer.inloggen') }}" class="bg-white rounded-xl p-6 sm:p-8 shadow-xl">
       @csrf

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Garage Overbeek - Sinds 1957</title>
+  <title>Autobedrijf Overbeek - Sinds 1957</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -33,12 +33,12 @@
       <video class="w-full h-full inset-0 object-cover absolute z-[1]" src="/assets/hero-bg-home.mp4" autoplay muted loop playsinline></video>
       <div class="w-full h-full absolute z-[2] bg-[#0D1821]/50">
         <div class="max-w-[1400px] mx-auto h-full flex flex-col justify-center px-4">
-          <h1 class="text-3xl sm:text-4xl md:text-5xl text-white font-bold mb-4 max-w-[30rem]">Dé vertrouwde garage in Hummelo sinds 1957</h1>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl text-white font-bold mb-4 max-w-[30rem]">Hét vertrouwde autobedrijf in Hummelo sinds 1957</h1>
           <p class="text-sm sm:text-base text-white font-medium max-w-[30rem] opacity-80 mb-5">
             Bij ons staat betrouwbaarheid, service en persoonlijk contact al drie generaties centraal. Van onderhoud en occasions tot tanken en verhuur. Wij houden u mobiel.
           </p>
           <div class="flex items-center gap-2">
-            <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="w-full xs:w-auto sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer text-center">Afspraak inplannen</a>
+            <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-full xs:w-auto sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer text-center">Afspraak inplannen</a>
           </div>
         </div>
       </div>
@@ -185,7 +185,7 @@
       </a>
 
       <!-- CTA tile -->
-      <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="bg-blue-500 rounded-xl p-4 sm:p-[1rem] border border-blue-500 hover:bg-blue-600 hover:border-blue-600 transition duration-300 text-white flex flex-col justify-center">
+      <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="bg-blue-500 rounded-xl p-4 sm:p-[1rem] border border-blue-500 hover:bg-blue-600 hover:border-blue-600 transition duration-300 text-white flex flex-col justify-center">
         <h3 class="font-semibold text-base sm:text-lg">Meer hulp nodig?</h3>
         <p class="opacity-90 text-sm">Plan binnen 1 minuut jouw afspraak in via onze online tool!</p>
       </a>
@@ -206,13 +206,13 @@
       <div class="md:w-1/2 w-full flex flex-col justify-center">
         <h2 class="text-2xl sm:text-3xl md:text-4xl text-white font-bold">Autobedrijf Overbeek</h2>
         <h3 class="text-base sm:text-lg md:text-xl text-[#2b7fff] font-semibold mb-4 sm:mb-6">Sinds 1957 een vertrouwd adres in Hummelo</h3>
-        <p class="text-sm sm:text-base text-white/90 mb-3">Garage Overbeek is een echt familiebedrijf, al drie generaties actief in Hummelo. Wij staan voor persoonlijke service, eerlijke prijzen en jarenlange vakkennis.</p>
+        <p class="text-sm sm:text-base text-white/90 mb-3">Autobedrijf Overbeek is een echt familiebedrijf, al drie generaties actief in Hummelo. Wij staan voor persoonlijke service, eerlijke prijzen en jarenlange vakkennis.</p>
         <p class="text-sm sm:text-base text-white/90 mb-3">Of het nu gaat om onderhoud, APK of een betrouwbare occasion. Wij helpen u graag verder.</p>
         <p class="text-sm sm:text-base text-white font-semibold border-l-2 border-[#2b7fff] pl-4 mb-3 italic">"We behandelen elke klant alsof het familie is."</p>
-        <p class="text-sm sm:text-base text-white/90 mb-6 md:mb-10">Dorpsstraat 4 – Hummelo</p>
+        <p class="text-sm sm:text-base text-white/90 mb-6 md:mb-10">{{ $bedrijf->straat() }} – {{ $bedrijf->plaats() }}</p>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6">
-          <a href="https://www.plan-it-online.com/frontend?ID=1496" target="_blank" class="w-full sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 text-center">Plan een afspraak in</a>
-          <a href="#" class="w-full sm:w-auto text-center px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D182195] transition text-white font-semibold text-[15px] py-3">Over Garage Overbeek</a>
+          <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-full sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3 text-center">Plan een afspraak in</a>
+          <a href="#" class="w-full sm:w-auto text-center px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D182195] transition text-white font-semibold text-[15px] py-3">Over Autobedrijf Overbeek</a>
         </div>
       </div>
     </div>
@@ -240,7 +240,7 @@
         </div>
       @else
         <div class="w-full rounded-xl bg-gray-100 ring-1 ring-[#eeeeee] px-6 py-12 text-center mb-8">
-          <p class="text-[#0D1821] font-medium opacity-80">Ons aanbod wordt binnenkort weer aangevuld. Zoekt u iets specifieks? Bel ons gerust op <a href="tel:0314381674" class="underline">0314 381 674</a>.</p>
+          <p class="text-[#0D1821] font-medium opacity-80">Ons aanbod wordt binnenkort weer aangevuld. Zoekt u iets specifieks? Bel ons gerust op <a href="{{ $bedrijf->telefoonLink() }}" class="underline">{{ $bedrijf->telefoon() }}</a>.</p>
         </div>
       @endif
 

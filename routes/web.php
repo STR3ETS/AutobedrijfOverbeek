@@ -51,6 +51,9 @@ Route::prefix('beheer')->name('beheer.')->group(function () {
 
         Route::get('/rdw/{kenteken}', Beheer\RdwController::class)->middleware('throttle:60,1')->name('rdw');
 
+        Route::get('/bedrijfsgegevens', [Beheer\BedrijfsgegevensController::class, 'edit'])->name('bedrijfsgegevens.edit');
+        Route::put('/bedrijfsgegevens', [Beheer\BedrijfsgegevensController::class, 'update'])->name('bedrijfsgegevens.update');
+
         Route::get('/gebruikers', [Beheer\GebruikerController::class, 'index'])->name('gebruikers.index');
         Route::post('/gebruikers', [Beheer\GebruikerController::class, 'store'])->name('gebruikers.store');
         Route::put('/gebruikers/{gebruiker}', [Beheer\GebruikerController::class, 'update'])->name('gebruikers.update');

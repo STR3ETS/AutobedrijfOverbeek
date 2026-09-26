@@ -1,0 +1,128 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Instelling;
+use App\Models\User;
+use App\Support\Bedrijfsgegevens;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class BeheerBedrijfsgegevensTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /** Het formulier zoals het nu is ingevuld, met eventuele wijzigingen. */
+    private function formulier(array $wijzigingen = []): array
+    {
+        return array_replace_recursive(Bedrijfsgegevens::standaard(), $wijzigingen);
+    }
+
+    public function test_gasten_worden_naar_inloggen_gestuurd(): void
+    {
+        $this->get('/beheer/bedrijfsgegevens')->assertRedirect(route('beheer.inloggen'));
+        $this->put('/beheer/bedrijfsgegevens', $this->formulier())->assertRedirect(route('beheer.inloggen'));
+        $this->assertSame(0, Instelling::count());
+    }
+
+    public function test_website_toont_standaardgegevens_zolang_er_niets_is_opgeslagen(): void
+    {
+        $this->get('/over-ons')->assertOk()
+            ->assertSee('href="tel:0314381674"', false)
+            ->assertSee('0314 381 674')
+            ->assertSee('mailto:info@autobedrijfoverbeek.nl', false)
+            ->assertSee('KVK: 09025949')
+            ->assertSee('Ma t/m vr: 7:30 – 18:00')
+            ->assertSee('Za: 7:30 – 15:00')
+            ->assertSee('Ma t/m za: 7:30 – 19:00')
+            ->assertSee('https://www.plan-it-online.com/frontend?ID=1496', false)
+            ->assertDontSee('Tankstation onbemand');
+
+        $this->get('/tankstation')->assertOk()
+            ->assertSee('6 dagen per week geopend')
+            ->assertSee('Bemand')
+            ->assertDontSee('Onbemand');
+    }
+
+    public function test_beheerpagina_toont_huidige_gegevens(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/beheer/bedrijfsgegevens')->assertOk()
+            ->assertSee('value="0314 381 674"', false)
+            ->assertSee('Openingstijden tankstation onbemand')
+            ->assertSee('Contact &amp; openingstijden', false);
+    }
+
+    public function test_wijzigingen_staan_direct_op_de_website(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $gesloten = ['status' => 'gesloten'];
+        $heleDag = ['status' => '24uur'];
+
+        $this->put('/beheer/bedrijfsgegevens', $this->formulier([
+            'telefoon'     => '0314 999 888',
+            'email'        => 'balie@example.nl',
+            'afspraak_url' => 'https://example.nl/afspraak',
+            'openingstijden' => [
+                // tijden van een gesloten dag worden genegeerd, ook als ze nog zijn meegestuurd
+                'werkplaats'           => ['dagen' => ['za' => $gesloten], 'opmerking' => 'Op feestdagen gesloten'],
+                'tankstation_onbemand' => ['dagen' => array_fill_keys(array_keys(Bedrijfsgegevens::DAGEN), $heleDag)],
+            ],
+        ]))->assertSessionHasNoErrors()->assertRedirect()->assertSessionHas('melding');
+
+        $this->get('/')->assertOk()
+            ->assertSee('href="tel:0314999888"', false)
+            ->assertSee('0314 999 888')
+            ->assertSee('mailto:balie@example.nl', false)
+            ->assertSee('https://example.nl/afspraak', false)
+            ->assertDontSee('0314 381 674')
+            ->assertDontSee('plan-it-online.com')
+            ->assertDontSee('Za: 7:30 – 15:00')
+            ->assertSee('Op feestdagen gesloten')
+            ->assertSee('Tankstation onbemand')
+            ->assertSee('Dagelijks: 24 uur geopend');
+
+        $this->get('/tankstation')->assertOk()
+            ->assertSee('elke dag geopend')
+            ->assertSee('Onbemand')
+            ->assertSee('24 uur geopend');
+
+        $this->get('/diensten/apk')->assertOk()->assertSee('https://example.nl/afspraak', false);
+    }
+
+    public function test_lege_facebook_en_kvk_worden_niet_getoond(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->put('/beheer/bedrijfsgegevens', $this->formulier(['facebook' => '', 'kvk' => '']))->assertSessionHasNoErrors();
+
+        $this->get('/')->assertDontSee('facebook.com/autobedrijfoverbeek')->assertDontSee('KVK:');
+    }
+
+    public function test_ongeldige_invoer_wordt_niet_opgeslagen(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $maandag = 'openingstijden.werkplaats.dagen.ma';
+
+        $this->from('/beheer/bedrijfsgegevens')->put('/beheer/bedrijfsgegevens', $this->formulier([
+            'email'        => 'geen-mailadres',
+            'afspraak_url' => 'http://onveilig.nl',
+            'telefoon'     => 'bel ons',
+            'openingstijden' => [
+                'werkplaats'         => ['dagen' => ['ma' => ['van' => null], 'di' => ['van' => '18:00', 'tot' => '08:00']]],
+                'tankstation_bemand' => ['dagen' => ['wo' => ['status' => 'soms']]],
+            ],
+        ]))
+            ->assertRedirect('/beheer/bedrijfsgegevens')
+            ->assertSessionHasErrors([
+                'email', 'afspraak_url', 'telefoon',
+                "$maandag.van",
+                'openingstijden.werkplaats.dagen.di.tot' => 'De sluitingstijd moet na de openingstijd liggen.',
+                'openingstijden.tankstation_bemand.dagen.wo.status',
+            ]);
+
+        $this->assertSame(0, Instelling::count());
+    }
+}

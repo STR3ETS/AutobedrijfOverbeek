@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taxi & Verhuur | Garage Overbeek</title>
+    <title>Taxi & Verhuur | Autobedrijf Overbeek</title>
     <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
@@ -58,8 +58,8 @@
                     Daarnaast verzorgen wij trouw- en rouwvervoer.
                 </p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="tel:0314381674" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Bel voor een rit</a>
-                    <a href="mailto:info@autobedrijfoverbeek.nl" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Stuur een e-mail</a>
+                    <a href="{{ $bedrijf->telefoonLink() }}" class="px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Bel voor een rit</a>
+                    <a href="mailto:{{ $bedrijf->email() }}" class="px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Stuur een e-mail</a>
                 </div>
             </div>
 
@@ -136,7 +136,7 @@
                             <span>Daarna € 0,30 per km</span>
                         </li>
                     </ul>
-                    <a href="tel:0314381674" class="inline-block px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Reserveren</a>
+                    <a href="{{ $bedrijf->telefoonLink() }}" class="inline-block px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Reserveren</a>
                 </div>
 
                 {{-- Busverhuur --}}
@@ -162,7 +162,7 @@
                             <span>Daarna € 0,35 per km</span>
                         </li>
                     </ul>
-                    <a href="tel:0314381674" class="inline-block px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Reserveren</a>
+                    <a href="{{ $bedrijf->telefoonLink() }}" class="inline-block px-6 py-3 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px]">Reserveren</a>
                 </div>
             </div>
 

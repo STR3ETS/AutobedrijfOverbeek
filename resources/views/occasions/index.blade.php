@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Occasions | Garage Overbeek</title>
-  <meta name="description" content="Bekijk het actuele occasion-aanbod van Garage Overbeek in Hummelo. Gecontroleerd, rijklaar en inclusief garantie.">
+  <title>Occasions | Autobedrijf Overbeek</title>
+  <meta name="description" content="Bekijk het actuele occasion-aanbod van Autobedrijf Overbeek in Hummelo. Gecontroleerd, rijklaar en inclusief garantie.">
   <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="/fontawesome/css/fontawesome.min.css">
@@ -75,7 +75,7 @@
         <div class="rounded-xl bg-gray-100 ring-1 ring-[#eeeeee] px-6 py-16 text-center">
           <h2 class="text-2xl text-[#0D1821] font-bold mb-2">Geen occasions gevonden</h2>
           <p class="text-[#0D1821]/80 mb-6">Ons aanbod wisselt snel. Zoekt u iets specifieks? Bel ons gerust, dan denken we met u mee.</p>
-          <a href="tel:0314381674" class="inline-block px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">Bel 0314 381 674</a>
+          <a href="{{ $bedrijf->telefoonLink() }}" class="inline-block px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">Bel {{ $bedrijf->telefoon() }}</a>
         </div>
       @else
         <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
