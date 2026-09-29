@@ -26,11 +26,13 @@ Route::get('/contact', [PaginasController::class, 'contact'])->name('contact');
 Route::get('/privacy', [PaginasController::class, 'privacy'])->name('privacy');
 Route::get('/occasions', [OccasionsController::class, 'index'])->name('occasions.index');
 
-// SEO
-Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
-Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+// SEO (zonder sessie en cookies: crawlers hoeven geen sessie)
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap')->withoutMiddleware('web');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots')->withoutMiddleware('web');
 // Oude Jimdo-pagina met de online planner: door naar de afspraaklink uit het beheer
 Route::get('/online-agenda', fn (Bedrijfsgegevens $bedrijf) => redirect()->away($bedrijf->afspraakUrl()));
+// Oude Jimdo-systeempagina's bestaan niet meer (410, met de Nederlandse foutpagina)
+Route::any('/{oud}', fn () => abort(410))->where('oud', 'j/legal-guarantee|j/withdrawal|login');
 Route::get('/occasions/{occasion}', [OccasionsController::class, 'show'])->name('occasions.show');
 
 /*

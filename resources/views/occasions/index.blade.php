@@ -4,6 +4,8 @@
   @include('layouts.head', [
       'titel' => 'Occasions te koop in Hummelo | Autobedrijf Overbeek',
       'beschrijving' => 'Bekijk de actuele occasions van Autobedrijf Overbeek in Hummelo, met foto\'s, specificaties en vraagprijs. Bel ons over een auto die u zoekt.',
+      // Zonder occasions in het systeem is dit een lege pagina: dan niet in Google (het aanbod staat dan op Taggle)
+      'robots' => $merken->isEmpty() ? 'noindex, follow' : null,
     ])
 </head>
 <body class="bg-[#0D1821]">
@@ -19,6 +21,7 @@
           <p class="text-sm md:text-base text-white/80 font-medium max-w-[34rem]">
             Een continu wisselend aanbod van jonge occasions. Volledig gecontroleerd, rijklaar en inclusief garantie.
           </p>
+          <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="w-fit mt-5 px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk ons volledige aanbod op Taggle</a>
         </div>
       </div>
     </div>
@@ -66,8 +69,11 @@
       @if ($occasions->isEmpty())
         <div class="rounded-xl bg-gray-100 ring-1 ring-[#eeeeee] px-6 py-16 text-center">
           <h2 class="text-2xl text-[#0D1821] font-bold mb-2">Geen occasions gevonden</h2>
-          <p class="text-[#0D1821]/80 mb-6">Ons aanbod wisselt snel. Zoekt u iets specifieks? Bel ons gerust, dan denken we met u mee.</p>
-          <a href="{{ $bedrijf->telefoonLink() }}" class="inline-block px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">Bel {{ $bedrijf->telefoon() }}</a>
+          <p class="text-[#0D1821]/80 mb-6">Ons aanbod wisselt snel. Bekijk het volledige aanbod op Taggle, of zoekt u iets specifieks? Bel ons gerust, dan denken we met u mee.</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="inline-block px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition text-white font-semibold text-[15px] py-3">Volledig aanbod op Taggle</a>
+            <a href="{{ $bedrijf->telefoonLink() }}" class="inline-block px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition text-white font-semibold text-[15px] py-3">Bel {{ $bedrijf->telefoon() }}</a>
+          </div>
         </div>
       @else
         <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

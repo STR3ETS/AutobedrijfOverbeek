@@ -34,10 +34,9 @@
     RewriteRule ^about/?$                           %{ENV:CANON}/over-ons                [R=301,L,NC]
     RewriteRule ^j/privacy/?$                       %{ENV:CANON}/privacy                 [R=301,L,NC]
     RewriteRule ^sitemap/?$                         %{ENV:CANON}/                        [R=301,L,NC]
-    # /contact/ en /online-agenda/ lopen via "Redirect Trailing Slashes" hieronder (1 hop).
-
-    # --- Oude Jimdo-pagina's zonder opvolger: 410 Gone ---
-    RewriteRule ^(j/legal-guarantee|j/withdrawal|login)/?$  -                            [G,L,NC]
+    # /contact/ loopt via "Redirect Trailing Slashes" hieronder (1 hop).
+    # /online-agenda (302 naar de planner) en de oude Jimdo-systeempagina's (410, Nederlandse
+    # foutpagina) regelt Laravel zelf; met slash gaan ze direct door, zonder extra 301.
 
     # --- Kaal domein -> www en http -> https, in dezelfde hop trailing slash weg ---
     # (alleen voor autobedrijfoverbeek.nl; lokale .test- en staging-hosts blijven ongemoeid)
@@ -48,6 +47,8 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !=https
     RewriteRule ^(.*?)/?$ https://www.autobedrijfoverbeek.nl/$1 [R=301,L]
 
+    RewriteRule ^(online-agenda|login|j/legal-guarantee|j/withdrawal)/$ index.php [L,NC]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
@@ -57,4 +58,14 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Statische bestanden mogen een week in de browsercache; bestanden met een versie in de naam een jaar
+<IfModule mod_headers.c>
+    <FilesMatch "\.(woff2|png|jpe?g|webp|svg|ico|mp4|css|js)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "^(tailwindcss-browser-[0-9.]+\.js|inter-tight-.+\.woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
 </IfModule>

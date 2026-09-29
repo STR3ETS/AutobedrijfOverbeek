@@ -42,6 +42,7 @@ class SeoTest extends TestCase
 
     public function test_elke_pagina_heeft_een_unieke_titel_beschrijving_en_canonical(): void
     {
+        Occasion::create(['merk' => 'Toyota', 'model' => 'Yaris', 'status' => 'te_koop']);
         $urls = array_merge(self::PAGINAS, array_map(fn ($slug) => "/diensten/$slug", DienstenController::slugs()));
         $titels = $beschrijvingen = [];
 
@@ -62,6 +63,7 @@ class SeoTest extends TestCase
 
     public function test_canonical_negeert_filters_en_trackingparameters(): void
     {
+        Occasion::create(['merk' => 'Toyota', 'model' => 'Yaris', 'status' => 'te_koop']);
         $this->assertSame('https://www.autobedrijfoverbeek.nl/occasions', $this->kop($this->get('/occasions?sorteer=prijs-laag&utm_source=x'))['canonical']);
     }
 
@@ -84,9 +86,45 @@ class SeoTest extends TestCase
         ]))->assertSessionHasNoErrors();
 
         $bedrijf = $this->kop($this->get('/'))['jsonld']['@graph'][0];
-        $this->assertSame('0314 999 888', $bedrijf['telephone']);
-        $this->assertSame(['opens' => '00:00', 'closes' => '23:59'], array_intersect_key($bedrijf['department'][0]['openingHoursSpecification'][0], ['opens' => 1, 'closes' => 1]));
-        $this->assertCount(7, $bedrijf['department'][0]['openingHoursSpecification'][0]['dayOfWeek']);
+        $this->assertSame('+31 314 999 888', $bedrijf['telephone']);
+        // Bemand en onbemand staan los in de JSON-LD
+        $tijden = collect($bedrijf['department'][0]['openingHoursSpecification']);
+        $this->assertCount(6, $tijden->firstWhere('opens', '07:30')['dayOfWeek']);
+        $this->assertSame('23:59', $tijden->firstWhere('opens', '00:00')['closes']);
+        $this->assertCount(7, $tijden->firstWhere('opens', '00:00')['dayOfWeek']);
+    }
+
+    public function test_taxi_is_een_eigen_dienst_en_geen_afdeling(): void
+    {
+        $graph = $this->kop($this->get('/taxi-verhuur'))['jsonld']['@graph'];
+
+        $this->assertSame(['GasStation'], array_column($graph[0]['department'], '@type'));
+        $this->assertSame('TaxiService', $graph[1]['@type']);
+    }
+
+    public function test_leeg_occasion_overzicht_niet_in_google_maar_wel_naar_taggle(): void
+    {
+        $this->get('/occasions')->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, follow">', false)
+            ->assertSee('Volledig aanbod op Taggle')
+            ->assertSee('https://www.taggle.nl/632279', false);
+
+        $this->assertStringNotContainsString('/occasions<', $this->get('/sitemap.xml')->getContent());
+    }
+
+    public function test_sitemap_en_robots_zonder_sessie_en_live_domein_nooit_geblokkeerd(): void
+    {
+        $this->get('/sitemap.xml')->assertCookieMissing(config('session.cookie'))->assertHeader('Cache-Control', 'max-age=3600, public');
+
+        // APP_ENV staat hier niet op production, maar het live domein mag nooit geblokkeerd worden
+        $this->get('https://www.autobedrijfoverbeek.nl/robots.txt')->assertSee('Sitemap:')->assertDontSee('Disallow: /');
+    }
+
+    public function test_oude_jimdo_systeempaginas_zijn_weg_en_rare_dienst_urls_geven_404(): void
+    {
+        $this->get('/login')->assertStatus(410)->assertSee('Foutcode 410');
+        $this->get('/j/withdrawal')->assertStatus(410);
+        $this->get('/diensten/apk.title')->assertNotFound();
     }
 
     public function test_dienstpagina_heeft_service_schema(): void
@@ -109,11 +147,14 @@ class SeoTest extends TestCase
         $this->assertSame('https://schema.org', $head['jsonld']['@context']);
         $this->assertSame(9950, $auto['offers']['price']);
         $this->assertSame('https://schema.org/InStock', $auto['offers']['availability']);
-        $this->assertNotNull(collect($head['jsonld']['@graph'])->firstWhere('@type', 'BreadcrumbList'));
+        $kruimelpad = collect($head['jsonld']['@graph'])->firstWhere('@type', 'BreadcrumbList');
+        $this->assertSame([1, 2, 3], array_column($kruimelpad['itemListElement'], 'position'));
+        $this->assertLessThanOrEqual(60, mb_strlen($head['titel']));
 
         $head = $this->kop($this->get(route('occasions.show', $verkocht)));
         $this->assertSame('noindex, follow', $head['robots']);
         $this->assertNull($head['canonical']);
+        $this->assertStringContainsString('Ford Fiesta verkocht', $head['titel']);
     }
 
     public function test_sitemap_bevat_alleen_indexeerbare_paginas(): void

@@ -37,10 +37,16 @@
     <div class="w-full h-auto">
         <div class="max-w-[1400px] mx-auto px-4 py-12 md:py-20 flex flex-col lg:flex-row gap-8 lg:gap-16 items-stretch">
             <div class="w-full lg:w-1/2 flex gap-4">
-                <div class="flex-1 h-[260px] md:h-auto bg-[url('/assets/under-car.jpg')] bg-center bg-cover rounded-xl"></div>
+                <div class="flex-1 h-[260px] md:h-auto relative overflow-hidden rounded-xl">
+                    <img src="/assets/foto/werkplaats-verkoop-deur.jpg" alt="Doorkijk naar de werkplaats van Autobedrijf Overbeek, met de deur naar werkplaats en verkoop" width="900" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[60%_50%]">
+                </div>
                 <div class="flex-1 flex flex-col gap-4">
-                    <div class="w-full h-[125px] md:h-1/2 bg-[url('/assets/under-car-2.jpg')] bg-center bg-cover rounded-xl"></div>
-                    <div class="w-full h-[125px] md:h-1/2 bg-[url('/assets/checking-laptop.jpg')] bg-center bg-cover rounded-xl"></div>
+                    <div class="w-full h-[125px] md:h-1/2 relative overflow-hidden rounded-xl">
+                        <img src="/assets/foto/stan-overbeek.jpg" alt="Stan Overbeek in de werkplaats van Autobedrijf Overbeek" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[70%_40%]">
+                    </div>
+                    <div class="w-full h-[125px] md:h-1/2 relative overflow-hidden rounded-xl">
+                        <img src="/assets/foto/werkplaats-motorruimte.jpg" alt="Stan Overbeek controleert de motorruimte van een auto" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[60%_40%]">
+                    </div>
                 </div>
             </div>
             <div class="w-full lg:w-1/2 flex flex-col justify-center">

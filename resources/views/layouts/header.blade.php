@@ -1,12 +1,12 @@
 {{-- Header --}}
 <div class="absolute z-[500] top-2 left-0 right-0 ml-auto mr-auto max-w-[1400px] w-full md:py-[2rem] flex items-center justify-between px-4">
   <a href="/" class="shrink-0" aria-label="Ga naar Home">
-    <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="max-w-[180px] lg:max-w-[240px]">
+    <img src="/assets/logo-overbeek.png" alt="Autobedrijf Overbeek" class="max-w-[180px] lg:max-w-[200px] xl:max-w-[240px]">
   </a>
 
   {{-- Desktop navigatie --}}
   <nav aria-label="Hoofdmenu" class="hidden lg:block">
-  <ul class="flex items-center gap-[3rem] font-semibold">
+  <ul class="flex items-center gap-6 xl:gap-[3rem] font-semibold whitespace-nowrap">
     <li>
       <a href="{{ url('/') }}" class="text-[15px] text-white hover:underline">Home</a>
     </li>
@@ -169,6 +169,7 @@
         $panel.querySelector('.absolute.inset-0.bg-black\\/60')?.classList.add('backdrop');
       });
       document.body.style.overflow = 'hidden';
+      $close?.focus();
     }
     function closeNav() {
       $panel.classList.add('hidden');
@@ -195,5 +196,30 @@
         if ($target) $target.classList.toggle('hidden');
       });
     });
+
+    // Escape sluit het mobiele menu
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $panel && ! $panel.classList.contains('hidden')) {
+        closeNav();
+        $toggle?.focus();
+      }
+    });
+
+    // Desktop-uitklapmenu "Diensten": opent bij hover en toetsenbordfocus.
+    // Een muisklik geeft de links geen focus, anders blijft het menu na de Terug-knop openstaan.
+    const $hoofdmenu = document.querySelector('nav[aria-label="Hoofdmenu"]');
+    $hoofdmenu?.addEventListener('mousedown', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+    const $diensten = $hoofdmenu?.querySelector('li.group');
+    const $uitklap = $diensten?.querySelector(':scope > div');
+    const herstel = () => { if ($uitklap) $uitklap.style.display = ''; };
+    // Escape sluit het uitklapmenu, de focus gaat terug naar "Diensten"
+    $diensten?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $uitklap.style.display = 'none';
+        $diensten.querySelector(':scope > a').focus();
+      }
+    });
+    $diensten?.addEventListener('focusout', (e) => { if (! $diensten.contains(e.relatedTarget)) herstel(); });
+    $diensten?.addEventListener('mouseenter', herstel);
   })();
 </script>

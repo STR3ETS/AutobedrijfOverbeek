@@ -11,7 +11,7 @@
     </form>
   </div>
 
-  <img src="/assets/stan-overbeek.jpg" alt="Stan Overbeek aan het werk in de werkplaats" class="w-full aspect-[696/482] max-h-[34dvh] object-cover object-[75%_35%]">
+  <img src="/assets/foto/stem-op-stan.jpg" alt="Stan Overbeek in de werkplaats van Autobedrijf Overbeek" width="1000" height="667" class="w-full aspect-[3/2] max-h-[34dvh] object-cover object-[70%_40%]">
 
   <div class="p-5 sm:p-6">
     <div class="flex items-center gap-4 mb-5">

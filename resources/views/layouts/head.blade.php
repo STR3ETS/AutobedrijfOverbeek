@@ -22,9 +22,11 @@
 <meta property="og:title" content="{{ $titel }}">
 <meta property="og:description" content="{{ $beschrijving }}">
 <meta property="og:url" content="{{ $canonical }}">
-<meta property="og:image" content="{{ $afbeelding ?? \App\Support\Seo::url('/assets/under-car.jpg') }}">
+<meta property="og:image" content="{{ $afbeelding ?? \App\Support\Seo::url('/assets/foto/autobedrijf-overbeek-werkplaats.jpg') }}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="144x144" href="/assets/favicon-144.png">
+<link rel="apple-touch-icon" href="/assets/favicon-144.png">
 <link rel="preload" href="/fonts/inter-tight/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwindcss-browser-4.3.3.js"></script>

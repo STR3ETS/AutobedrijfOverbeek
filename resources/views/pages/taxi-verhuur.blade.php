@@ -5,6 +5,7 @@
     @include('layouts.head', [
         'titel' => 'Taxi & busverhuur in Hummelo | Autobedrijf Overbeek',
         'beschrijving' => 'Taxi-, rolstoel- en luchthavenvervoer vanuit Hummelo. Of huur een bedrijfsauto (vanaf € 75 per dag) of een bus (vanaf € 100 per dag). Bel om te reserveren.',
+        'schema' => [\App\Support\GestructureerdeData::taxi()],
       ])
 </head>
 <body class="bg-[#0D1821]">

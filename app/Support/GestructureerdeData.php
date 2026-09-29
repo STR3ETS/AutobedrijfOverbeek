@@ -20,9 +20,10 @@ class GestructureerdeData
         return Seo::url('/').'#organisatie';
     }
 
-    /** Het bedrijf zelf, met het tankstation en het personenvervoer als afdelingen. */
+    /** Het bedrijf zelf, met het tankstation als afdeling. */
     public static function organisatie(Bedrijfsgegevens $bedrijf): array
     {
+        $openingstijden = $bedrijf->alles()['openingstijden'];
         $adres = [
             '@type'           => 'PostalAddress',
             'streetAddress'   => $bedrijf->straat(),
@@ -30,7 +31,6 @@ class GestructureerdeData
             'addressLocality' => $bedrijf->plaats(),
             'addressCountry'  => 'NL',
         ];
-        $tankstation = self::samengevoegd($bedrijf->alles()['openingstijden'], ['tankstation_bemand', 'tankstation_onbemand']);
 
         return array_filter([
             '@type'     => 'AutoRepair',
@@ -38,29 +38,46 @@ class GestructureerdeData
             'name'      => 'Autobedrijf Overbeek',
             'url'       => Seo::url('/'),
             'logo'      => Seo::url('/assets/logo-overbeek-zwart.png'),
-            'image'     => Seo::url('/assets/under-car.jpg'),
-            'telephone' => $bedrijf->telefoon(),
+            'image'     => Seo::url('/assets/foto/autobedrijf-overbeek-werkplaats.jpg'),
+            'telephone' => self::telefoon($bedrijf),
             'email'     => $bedrijf->email(),
             'address'   => $adres,
-            'openingHoursSpecification' => self::openingstijden($bedrijf->alles()['openingstijden']['werkplaats']['dagen']),
+            'openingHoursSpecification' => self::openingstijden($openingstijden['werkplaats']['dagen']),
             'sameAs'    => array_values(array_filter([$bedrijf->facebook()])),
             'department' => [
                 array_filter([
                     '@type'     => 'GasStation',
                     'name'      => 'Tankstation Overbeek',
                     'url'       => Seo::url('/tankstation'),
-                    'telephone' => $bedrijf->telefoon(),
+                    'telephone' => self::telefoon($bedrijf),
                     'address'   => $adres,
-                    'openingHoursSpecification' => self::openingstijden($tankstation),
+                    // Bemand en onbemand los, zodat een gat tussen beide niet als open wordt gepubliceerd
+                    'openingHoursSpecification' => array_merge(
+                        self::openingstijden($openingstijden['tankstation_bemand']['dagen']),
+                        self::openingstijden($openingstijden['tankstation_onbemand']['dagen']),
+                    ),
                 ]),
-                [
-                    '@type'     => 'TaxiService',
-                    'name'      => 'Overbeek Personenvervoer',
-                    'url'       => Seo::url('/taxi-verhuur'),
-                    'provider'  => ['@id' => self::organisatieId()],
-                ],
             ],
         ]);
+    }
+
+    /** Personenvervoer is een dienst van het bedrijf, geen afdeling. */
+    public static function taxi(): array
+    {
+        return [
+            '@type'    => 'TaxiService',
+            'name'     => 'Overbeek Personenvervoer',
+            'url'      => Seo::url('/taxi-verhuur'),
+            'provider' => ['@id' => self::organisatieId()],
+        ];
+    }
+
+    /** Met landcode, zoals Google dat voor bedrijfsgegevens vraagt: "0314 381 674" wordt "+31 314 381 674". */
+    private static function telefoon(Bedrijfsgegevens $bedrijf): string
+    {
+        $nummer = str_replace('(0)', '', $bedrijf->telefoon());
+
+        return str_starts_with($nummer, '0') ? '+31 '.substr($nummer, 1) : $nummer;
     }
 
     public static function dienst(string $naam, string $url): array
@@ -104,16 +121,14 @@ class GestructureerdeData
     /** @param  array<string, string>  $kruimels  naam => url, in volgorde */
     public static function kruimelpad(array $kruimels): array
     {
-        $positie = 0;
-
         return [
             '@type' => 'BreadcrumbList',
-            'itemListElement' => collect($kruimels)->map(fn ($url, $naam) => [
+            'itemListElement' => collect(array_keys($kruimels))->map(fn ($naam, $index) => [
                 '@type'    => 'ListItem',
-                'position' => ++$positie,
+                'position' => $index + 1,
                 'name'     => $naam,
-                'item'     => $url,
-            ])->values()->all(),
+                'item'     => $kruimels[$naam],
+            ])->all(),
         ];
     }
 
@@ -122,8 +137,9 @@ class GestructureerdeData
     {
         return json_encode(
             ['@context' => 'https://schema.org', '@graph' => array_values(array_filter($items))],
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
-        );
+            // Ongeldige tekens (bijv. uit geplakte tekst) vervangen i.p.v. een lege JSON-LD
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE
+        ) ?: '{}';
     }
 
     /** Dagen met dezelfde tijden samen in één OpeningHoursSpecification. */
@@ -143,27 +159,5 @@ class GestructureerdeData
         }
 
         return array_values($groepen);
-    }
-
-    /** Wanneer je kunt tanken: bemand of onbemand, per dag de vroegste opening en laatste sluiting. */
-    private static function samengevoegd(array $openingstijden, array $groepen): array
-    {
-        $dagen = [];
-        foreach (array_keys(self::WEEKDAGEN) as $dag) {
-            $open = collect($groepen)->map(fn ($groep) => $openingstijden[$groep]['dagen'][$dag])
-                ->reject(fn ($tijden) => $tijden['status'] === 'gesloten');
-
-            $dagen[$dag] = match (true) {
-                $open->isEmpty()                                  => ['status' => 'gesloten'],
-                $open->contains(fn ($t) => $t['status'] === '24uur') => ['status' => '24uur'],
-                default => [
-                    'status' => 'open',
-                    'van'    => $open->min('van'),
-                    'tot'    => $open->contains(fn ($t) => $t['tot'] === '00:00') ? '00:00' : $open->max('tot'),
-                ],
-            };
-        }
-
-        return $dagen;
     }
 }

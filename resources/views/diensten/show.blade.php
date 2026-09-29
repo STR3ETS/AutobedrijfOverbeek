@@ -84,6 +84,14 @@
           <p class="opacity-90 text-sm mt-1">Plan binnen 1 minuut jouw afspraak in via onze online tool!</p>
         </a>
       </div>
+
+      @if (! empty($dienst['fotos']))
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mt-3 md:mt-4">
+          @foreach ($dienst['fotos'] as [$foto, $alt])
+            <img src="{{ $foto }}" alt="{{ $alt }}" width="1200" height="900" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-xl">
+          @endforeach
+        </div>
+      @endif
     </div>
   </div>
 

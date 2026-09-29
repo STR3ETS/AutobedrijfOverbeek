@@ -32,7 +32,7 @@
             <h2>Cookies</h2>
             <p>Deze website plaatst alleen functionele cookies die nodig zijn om de site te laten werken:</p>
             <ul>
-                <li><strong>Sessiecookie</strong>: onthoudt tijdens uw bezoek bijvoorbeeld dat u een melding al heeft gezien. De sessie verloopt na 2 uur zonder activiteit.</li>
+                <li><strong>Sessiecookie</strong>: onthoudt tijdens uw bezoek bijvoorbeeld dat u een melding al heeft gezien. De sessie verloopt na {{ config('session.lifetime') >= 60 && config('session.lifetime') % 60 === 0 ? (config('session.lifetime') / 60).' uur' : config('session.lifetime').' minuten' }} zonder activiteit.</li>
                 <li><strong>XSRF-TOKEN</strong>: beschermt formulieren tegen misbruik.</li>
             </ul>
             <p>Wij gebruiken geen analyse-, advertentie- of trackingcookies en geen social-mediaplugins. Daarom vragen wij ook geen toestemming voor cookies.</p>

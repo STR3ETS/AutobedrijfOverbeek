@@ -185,10 +185,16 @@
   <div class="w-full h-auto">
     <div class="max-w-[1400px] mx-auto py-12 sm:py-[5rem] flex flex-col md:flex-row gap-6 md:gap-16 items-stretch px-4" id="familie">
       <div class="md:w-1/2 w-full flex gap-4">
-        <div class="flex-1 aspect-[3/4] md:aspect-auto bg-[url(/assets/under-car.jpg)] bg-center bg-cover rounded-xl"></div>
+        <div class="flex-1 aspect-[3/4] md:aspect-auto relative overflow-hidden rounded-xl">
+          <img src="/assets/foto/werkplaats-stan-motorkap.jpg" alt="Stan Overbeek aan het werk onder de motorkap in de werkplaats van Autobedrijf Overbeek" width="900" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[55%_35%]">
+        </div>
         <div class="flex-1 flex flex-col gap-4">
-          <div class="w-full aspect-[16/10] md:h-1/2 bg-[url(/assets/under-car-2.jpg)] bg-center bg-cover rounded-xl"></div>
-          <div class="w-full aspect-[16/10] md:h-1/2 bg-[url(/assets/checking-laptop.jpg)] bg-center bg-cover rounded-xl"></div>
+          <div class="w-full aspect-[16/10] md:h-1/2 relative overflow-hidden rounded-xl">
+            <img src="/assets/foto/werkplaats-overzicht.jpg" alt="De werkplaats van Autobedrijf Overbeek in Hummelo met diagnoseapparatuur bij een auto" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+          </div>
+          <div class="w-full aspect-[16/10] md:h-1/2 relative overflow-hidden rounded-xl">
+            <img src="/assets/foto/werkplaats-diagnose-laptop.jpg" alt="Diagnose met laptop en oscilloscoop in de werkplaats" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+          </div>
         </div>
       </div>
 

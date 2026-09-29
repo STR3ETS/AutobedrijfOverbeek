@@ -27,7 +27,7 @@
             <div class="flex flex-wrap gap-3">
                 @foreach ($knoppen as $knop)
                     <a href="{{ $knop[1] }}" @if ($knop[2] ?? false) target="_blank" rel="noopener" @endif
-                       class="px-6 py-3 rounded-[3px] {{ $loop->first ? 'bg-blue-500 hover:bg-blue-600' : 'bg-white/10 hover:bg-white/15' }} transition text-white font-semibold text-[15px]">{{ $knop[0] }}</a>
+                       class="w-full sm:w-auto text-center px-6 py-3 rounded-[3px] {{ $loop->first ? 'bg-blue-500 hover:bg-blue-600' : 'bg-white/10 hover:bg-white/15' }} transition text-white font-semibold text-[15px]">{{ $knop[0] }}</a>
                 @endforeach
             </div>
         </div>

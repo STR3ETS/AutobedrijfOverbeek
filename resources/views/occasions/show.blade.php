@@ -2,7 +2,14 @@
   $titel = trim($occasion->titel().' '.$occasion->uitvoering);
   $beschrijving = \Illuminate\Support\Str::limit(implode(' · ', array_filter([
       $occasion->bouwjaar, $occasion->kilometerstandOpgemaakt(), $occasion->brandstof, $occasion->transmissie, $occasion->prijsOpgemaakt(),
-  ])).'. '.$occasion->omschrijving, 155);
+  ])).'. '.(trim((string) $occasion->omschrijving) ?: 'Te koop bij Autobedrijf Overbeek in Hummelo.'), 155);
+  // Max. ~60 tekens: de uitvoering alleen als die er nog bij past
+  $staat = $occasion->status === 'verkocht' ? 'verkocht' : 'te koop';
+  $bouwjaar = $occasion->bouwjaar ? " ({$occasion->bouwjaar})" : '';
+  $paginaTitel = "$titel$bouwjaar $staat | Overbeek Hummelo";
+  if (mb_strlen($paginaTitel) > 60) {
+      $paginaTitel = $occasion->titel()."$bouwjaar $staat | Overbeek Hummelo";
+  }
   $mailOnderwerp = rawurlencode('Occasion: '.$titel.($occasion->kenteken ? ' ('.$occasion->kentekenOpgemaakt().')' : ''));
   $kenmerken = array_filter([
       ['fa-calendar', $occasion->bouwjaar],
@@ -15,7 +22,7 @@
 <html lang="nl">
 <head>
   @include('layouts.head', [
-      'titel' => $titel.($occasion->bouwjaar ? " ({$occasion->bouwjaar})" : '').' te koop | Autobedrijf Overbeek',
+      'titel' => $paginaTitel,
       'beschrijving' => $beschrijving,
       // Concept: nooit indexeren. Verkocht: pagina blijft werken, maar hoort niet meer in Google.
       'robots' => match ($occasion->status) { 'concept' => 'noindex, nofollow', 'verkocht' => 'noindex, follow', default => null },
@@ -47,7 +54,7 @@
         <span class="text-white/90">{{ $occasion->titel() }}</span>
       </nav>
 
-      <div class="grid lg:grid-cols-5 gap-6 lg:gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
         {{-- Fotogalerij --}}
         <div class="lg:col-span-3">
           @if ($occasion->fotos->isNotEmpty())
@@ -106,7 +113,7 @@
             <p class="text-4xl text-white font-bold mb-6">{{ $occasion->prijsOpgemaakt() }}</p>
 
             @if ($occasion->status === 'verkocht')
-              <p class="rounded-md bg-white/5 text-white/80 px-4 py-3 mb-4">Deze auto is helaas verkocht. Bekijk ons <a href="{{ route('occasions.index') }}" class="underline text-white">actuele aanbod</a> of bel ons, dan zoeken we met u mee.</p>
+              <p class="rounded-md bg-white/5 text-white/80 px-4 py-3 mb-4">Deze auto is helaas verkocht. Bekijk ons <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="underline text-white">actuele aanbod</a> of bel ons, dan zoeken we met u mee.</p>
             @elseif ($occasion->status === 'gereserveerd')
               <p class="rounded-md bg-amber-400/10 text-amber-200 px-4 py-3 mb-4">Deze auto is gereserveerd. Interesse? Bel ons, dan houden we u op de hoogte.</p>
             @endif
@@ -133,7 +140,7 @@
 
   {{-- Details --}}
   <div class="w-full bg-white">
-    <div class="max-w-[1400px] mx-auto px-4 py-12 md:py-20 grid lg:grid-cols-5 gap-10">
+    <div class="max-w-[1400px] mx-auto px-4 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-5 gap-10">
       <div class="lg:col-span-3 space-y-10">
         @if ($occasion->omschrijving)
           <section>

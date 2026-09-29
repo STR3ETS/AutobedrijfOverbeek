@@ -15,7 +15,7 @@
             <h1 class="text-3xl md:text-5xl text-white font-bold mb-4">Contact &amp; openingstijden</h1>
             <p class="text-white/80 max-w-[40rem] mb-10">Bel, mail of kom langs aan de {{ $bedrijf->straat() }} in {{ $bedrijf->plaats() }}. Een afspraak voor de werkplaats plant u ook eenvoudig online.</p>
 
-            <div class="grid lg:grid-cols-3 gap-6 items-start">
+            <div class="grid lg:grid-cols-3 gap-6">
                 <section class="bg-[#142533] rounded-xl p-6 md:p-8" aria-labelledby="kop-gegevens">
                     <h2 id="kop-gegevens" class="text-xl md:text-2xl text-white font-bold mb-6">Autobedrijf Overbeek</h2>
                     <address class="not-italic text-white/90 leading-relaxed mb-6">

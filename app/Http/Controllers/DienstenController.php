@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 
 class DienstenController extends Controller
 {
@@ -14,6 +13,7 @@ class DienstenController extends Controller
      * - 'wat_title' is de sectietitel links ("Wat controleren we..." / "Wat doen we...").
      * - 'wat_intro' is de korte uitleg rechts.
      * - 'stappen' zijn de 3 tegels (1/2/3).
+     * - 'fotos' (optioneel) zijn eigen foto's onder de tegels: [[pad, alt-tekst], ...], formaat 1200x900.
      * - 'meta_title' is de <title> van de pagina (max. 60 tekens, incl. merknaam).
      * - 'meta_description' is de meta description voor zoekmachines (130-155 tekens).
      */
@@ -131,6 +131,10 @@ class DienstenController extends Controller
                 ['title' => 'OBD-uitlezen', 'desc' => 'Foutcodes, freeze-frames en live data'],
                 ['title' => 'Metingen & tests', 'desc' => 'Druk, vacuüm, spanning, signaalvormen'],
                 ['title' => 'Plan & reparatie', 'desc' => 'Heldere uitleg + doelgerichte oplossing'],
+            ],
+            'fotos'            => [
+                ['/assets/foto/storingsdiagnose-meten.jpg', 'Stan Overbeek meet een storing na aan een auto in de werkplaats'],
+                ['/assets/foto/storingsdiagnose-signaal.jpg', 'Signaalmeting op de laptop tijdens een storingsdiagnose'],
             ],
         ],
         'distributieriem' => [
@@ -255,9 +259,8 @@ class DienstenController extends Controller
 
     public function show(string $slug)
     {
-        $dienst = Arr::get(self::DIENSTEN, $slug);
-
-        abort_unless($dienst, 404);
+        // Geen Arr::get: die leest punten als pad, waardoor /diensten/apk.title een 500 gaf
+        $dienst = self::DIENSTEN[$slug] ?? abort(404);
 
         // Fallback video wanneer niet aanwezig
         $dienst['video'] = $dienst['video'] ?? '/assets/hero-bg-home.mp4';
