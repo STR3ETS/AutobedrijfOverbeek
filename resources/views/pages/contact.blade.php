@@ -52,6 +52,10 @@
                     </section>
                 @endforeach
             </div>
+
+            <div class="skelet relative w-full aspect-[16/7] overflow-hidden rounded-xl mt-6">
+                <img src="/assets/foto/pand-dorpsstraat.jpg" alt="Het pand van Autobedrijf Overbeek aan de {{ $bedrijf->straat() }} in {{ $bedrijf->plaats() }}" width="1600" height="700" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+            </div>
         </div>
     </main>
 

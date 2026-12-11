@@ -63,11 +63,19 @@
     </div>
 </div>
 <div class="w-full h-auto bg-[#111f2b]">
-    <div class="max-w-[1440px] h-auto mx-auto py-[5rem] flex flex-col gap-[1rem] relative px-[1.5rem]" id="afspraak">
-        <h2 class="text-4xl text-white font-bold">Plan uw afspraak eenvoudig online.</h2>
-        <p class="text-base text-white font-medium opacity-80 lg:max-w-[600px] w-full mb-4">Maak snel en gemakkelijk een afspraak via onze online planner en profiteer van de uitstekende service van Autobedrijf Overbeek. Wij staan klaar om u en uw auto de beste zorg te bieden!</p>
-        <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-fit px-[2rem] rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-[0.75rem] cursor-pointer">Afspraak inplannen</a>
-        <img src="/assets/man.png" alt="" class="hidden lg:block max-w-[60%] lg:max-w-[300px] absolute z-[1] lg:right-0 bottom-0">
+    <div class="max-w-[1440px] h-auto mx-auto py-[4rem] lg:py-[5rem] px-[1.5rem] flex flex-col sm:flex-row sm:items-center gap-8 lg:gap-16" id="afspraak">
+        <div class="flex-1 flex flex-col gap-[1rem]">
+            <h2 class="text-3xl md:text-4xl text-white font-bold">Plan uw afspraak eenvoudig online.</h2>
+            <p class="text-base text-white font-medium opacity-80 lg:max-w-[600px] w-full mb-4">Maak snel en gemakkelijk een afspraak via onze online planner. Wij staan klaar om u en uw auto de beste zorg te bieden.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" rel="noopener" class="w-full sm:w-fit text-center px-[2rem] rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-[0.75rem]">Afspraak inplannen</a>
+                <a href="{{ $bedrijf->telefoonLink() }}" class="w-full sm:w-fit text-center px-[2rem] rounded-[3px] bg-white/10 hover:bg-white/20 transition duration-300 text-white font-semibold text-[15px] py-[0.75rem]"><i class="fa-solid fa-phone mr-2" aria-hidden="true"></i>Liever bellen? {{ $bedrijf->telefoon() }}</a>
+            </div>
+        </div>
+        <figure class="skelet relative hidden sm:block w-[220px] lg:w-[280px] aspect-[4/5] rounded-xl overflow-hidden shrink-0">
+            <img src="/assets/foto/stan-afspraak.jpg" alt="Stan Overbeek met de laptop, klaar om uw afspraak in te plannen" width="800" height="1000" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 z-[1] bg-linear-to-t from-[#0D1821]/90 to-transparent px-4 pt-10 pb-3 text-white text-sm font-semibold">Stan Overbeek</figcaption>
+        </figure>
     </div>
 </div>
 <div class="w-full h-auto bg-[#0D1821]">
@@ -139,6 +147,12 @@
         </div>
     </div>
 </div>
+
+{{-- Zwevende belknop: altijd binnen handbereik, vooral op mobiel --}}
+<a href="{{ $bedrijf->telefoonLink() }}" aria-label="Bel Autobedrijf Overbeek: {{ $bedrijf->telefoon() }}" title="Bel {{ $bedrijf->telefoon() }}"
+   class="pulse fixed bottom-4 right-4 z-[400] flex h-14 w-14 md:h-16 md:w-16 items-center justify-center rounded-full text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+    <i class="fa-solid fa-phone text-xl md:text-2xl" aria-hidden="true"></i>
+</a>
 
 @unless ($zonderPopup ?? false)
     @include('layouts.stem-popup')

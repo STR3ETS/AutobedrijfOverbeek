@@ -3,32 +3,29 @@
 <head>
   @include('layouts.head', [
       'titel' => 'Occasions te koop in Hummelo | Autobedrijf Overbeek',
-      'beschrijving' => 'Bekijk de actuele occasions van Autobedrijf Overbeek in Hummelo, met foto\'s, specificaties en vraagprijs. Bel ons over een auto die u zoekt.',
-      // Zonder occasions in het systeem is dit een lege pagina: dan niet in Google (het aanbod staat dan op Taggle)
-      'robots' => $merken->isEmpty() ? 'noindex, follow' : null,
+      'beschrijving' => 'Occasions bij Autobedrijf Overbeek in Hummelo: gecontroleerd en rijklaar, inruil mogelijk, en staat uw auto er niet tussen, dan zoeken wij voor u.',
+      'afbeelding' => \App\Support\Seo::url('/assets/foto/hero/occasions.jpg'),
+      'schema' => [\App\Support\GestructureerdeData::kruimelpad(['Home' => \App\Support\Seo::url('/'), 'Occasions' => \App\Support\Seo::url('/occasions')])],
     ])
 </head>
 <body class="bg-[#0D1821]">
   @include('layouts.header')
 
-  {{-- Hero --}}
-  <div class="w-full h-auto p-2 sm:p-3">
-    <div class="w-full h-[360px] md:h-[420px] relative overflow-hidden rounded-xl">
-      <video class="w-full h-full inset-0 object-cover absolute z-[1]" src="/assets/hero-bg-home.mp4" autoplay muted loop playsinline></video>
-      <div class="w-full h-full absolute z-[2] bg-[#0D1821]/60">
-        <div class="max-w-[1400px] mx-auto h-full flex flex-col justify-end md:justify-center px-4 pb-10 md:pb-0 md:pt-16">
-          <h1 class="text-3xl md:text-5xl text-white font-bold mb-4 max-w-[34rem]">Occasions</h1>
-          <p class="text-sm md:text-base text-white/80 font-medium max-w-[34rem]">
-            Een continu wisselend aanbod van jonge occasions. Volledig gecontroleerd, rijklaar en inclusief garantie.
-          </p>
-          <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="w-fit mt-5 px-6 py-3 rounded-[3px] bg-white/10 hover:bg-white/15 transition text-white font-semibold text-[15px]">Bekijk ons volledige aanbod op Taggle</a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <x-hero foto="occasions" alt="Occasions van Autobedrijf Overbeek op het plein aan de Dorpsstraat in Hummelo"
+    titel="Occasions in Hummelo" :kruimels="['Occasions' => null]"
+    intro="Een wisselend aanbod van jonge occasions, volledig gecontroleerd en rijklaar. Inruil is mogelijk, en staat uw auto er niet tussen, dan zoeken wij voor u."
+    :vertrouwen="['Gecontroleerd en rijklaar', 'Inruil mogelijk', 'Wij zoeken voor u']">
+    <x-hero-knop :href="$bedrijf->occasionsUrl()" extern>Bekijk het actuele aanbod</x-hero-knop>
+    <x-hero-knop :href="$bedrijf->telefoonLink()" variant="tweede" icoon="fa-phone">Bel {{ $bedrijf->telefoon() }}</x-hero-knop>
+  </x-hero>
 
   <div class="w-full h-auto bg-white">
     <div class="max-w-[1440px] mx-auto py-10 sm:py-16 px-4 sm:px-[1.5rem]">
+      <h2 class="text-2xl md:text-4xl text-[#0D1821] font-bold mb-6 md:mb-8">Een andere auto? Wij helpen u verder</h2>
+      @include('occasions.voordelen')
+
+      @if ($merken->isNotEmpty())
+      <h2 class="text-2xl md:text-3xl text-[#0D1821] font-bold mt-12 md:mt-16 mb-6">Uitgelichte occasions</h2>
       <form method="GET" class="flex flex-col sm:flex-row sm:items-end gap-3 mb-8">
         <div class="sm:w-56">
           <label for="merk" class="block text-sm font-semibold text-[#0D1821] mb-1">Merk</label>
@@ -81,6 +78,7 @@
             @include('occasions.kaart')
           @endforeach
         </div>
+      @endif
       @endif
     </div>
   </div>

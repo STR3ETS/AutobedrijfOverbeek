@@ -89,7 +89,7 @@ class SeoTest extends TestCase
         $this->assertSame('+31 314 999 888', $bedrijf['telephone']);
         // Bemand en onbemand staan los in de JSON-LD
         $tijden = collect($bedrijf['department'][0]['openingHoursSpecification']);
-        $this->assertCount(6, $tijden->firstWhere('opens', '07:30')['dayOfWeek']);
+        $this->assertCount(5, $tijden->firstWhere('closes', '17:00')['dayOfWeek']);
         $this->assertSame('23:59', $tijden->firstWhere('opens', '00:00')['closes']);
         $this->assertCount(7, $tijden->firstWhere('opens', '00:00')['dayOfWeek']);
     }
@@ -102,14 +102,15 @@ class SeoTest extends TestCase
         $this->assertSame('TaxiService', $graph[1]['@type']);
     }
 
-    public function test_leeg_occasion_overzicht_niet_in_google_maar_wel_naar_taggle(): void
+    public function test_leeg_occasion_overzicht_wel_in_google_met_inruil_zoekopdracht_en_taggle(): void
     {
         $this->get('/occasions')->assertOk()
-            ->assertSee('<meta name="robots" content="noindex, follow">', false)
-            ->assertSee('Volledig aanbod op Taggle')
+            ->assertDontSee('noindex', false)
+            ->assertSee('Inruil mogelijk')
+            ->assertSee('Wij zoeken voor u')
             ->assertSee('https://www.taggle.nl/632279', false);
 
-        $this->assertStringNotContainsString('/occasions<', $this->get('/sitemap.xml')->getContent());
+        $this->assertStringContainsString('/occasions<', $this->get('/sitemap.xml')->getContent());
     }
 
     public function test_sitemap_en_robots_zonder_sessie_en_live_domein_nooit_geblokkeerd(): void
@@ -206,7 +207,7 @@ class SeoTest extends TestCase
             ->assertSee('0314 381 674')
             ->assertSee('Werkplaats &amp; verkoop', false)
             ->assertSee('Tankstation bemand')
-            ->assertDontSee('Tankstation onbemand');
+            ->assertSee('Tankstation onbemand');
 
         $this->get('/')->assertSee('href="'.route('privacy').'"', false)->assertSee('href="'.route('contact').'"', false);
     }

@@ -58,7 +58,7 @@
         {{-- Fotogalerij --}}
         <div class="lg:col-span-3">
           @if ($occasion->fotos->isNotEmpty())
-            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#142533]">
+            <div class="skelet relative aspect-[4/3] rounded-xl overflow-hidden">
               <button type="button" id="galerijOpenen" class="block w-full h-full cursor-zoom-in" aria-label="Foto vergroten">
                 <img id="galerijFoto" src="{{ $occasion->fotos->first()->url() }}" alt="{{ $titel }}" class="w-full h-full object-cover">
               </button>
@@ -75,7 +75,7 @@
             @if ($occasion->fotos->count() > 1)
               <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="galerijThumbs">
                 @foreach ($occasion->fotos as $index => $foto)
-                  <button type="button" data-index="{{ $index }}" class="shrink-0 w-24 md:w-28 aspect-[4/3] rounded-md overflow-hidden ring-2 {{ $index === 0 ? 'ring-blue-500' : 'ring-transparent opacity-70 hover:opacity-100' }}" aria-label="Foto {{ $index + 1 }}">
+                  <button type="button" data-index="{{ $index }}" class="skelet relative shrink-0 w-24 md:w-28 aspect-[4/3] rounded-md overflow-hidden ring-2 {{ $index === 0 ? 'ring-blue-500' : 'ring-transparent opacity-70 hover:opacity-100' }}" aria-label="Foto {{ $index + 1 }}">
                     <img src="{{ $foto->thumbUrl() }}" alt="" loading="lazy" class="w-full h-full object-cover">
                   </button>
                 @endforeach

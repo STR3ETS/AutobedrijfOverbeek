@@ -35,8 +35,9 @@ class BedrijfsgegevensTest extends TestCase
             ['dagen' => 'Ma t/m vr', 'tijden' => '7:30 – 18:00'],
             ['dagen' => 'Za', 'tijden' => '7:30 – 15:00'],
         ], $bedrijf->samenvatting('werkplaats'));
-        $this->assertSame('6 dagen per week', $bedrijf->dagenPerWeek('tankstation_bemand', 'tankstation_onbemand'));
-        $this->assertFalse($bedrijf->toonOpeningstijden('tankstation_onbemand'));
+        $this->assertSame('elke dag', $bedrijf->dagenPerWeek('tankstation_bemand', 'tankstation_onbemand'));
+        $this->assertSame('6 dagen per week', $bedrijf->dagenPerWeek('tankstation_bemand'));
+        $this->assertSame([['dagen' => 'Dagelijks', 'tijden' => '7:30 – 21:00']], $bedrijf->samenvatting('tankstation_onbemand'));
     }
 
     public function test_tijden_en_links_worden_netjes_opgemaakt(): void
@@ -54,6 +55,10 @@ class BedrijfsgegevensTest extends TestCase
 
     public function test_alles_dicht_geeft_geen_dagen_per_week(): void
     {
-        $this->assertSame('', (new Bedrijfsgegevens([]))->dagenPerWeek('tankstation_onbemand'));
+        $dicht = array_fill_keys(array_keys(Bedrijfsgegevens::DAGEN), ['status' => 'gesloten', 'van' => null, 'tot' => null]);
+        $bedrijf = new Bedrijfsgegevens(['openingstijden' => ['tankstation_onbemand' => ['dagen' => $dicht]]]);
+
+        $this->assertSame('', $bedrijf->dagenPerWeek('tankstation_onbemand'));
+        $this->assertFalse($bedrijf->toonOpeningstijden('tankstation_onbemand'));
     }
 }

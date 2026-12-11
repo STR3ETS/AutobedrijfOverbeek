@@ -14,9 +14,8 @@ class SeoController extends Controller
         $occasions = Occasion::zichtbaar()->latest('gepubliceerd_op')->get()
             ->map(fn ($occasion) => ['loc' => Seo::url(route('occasions.show', $occasion, false)), 'lastmod' => $occasion->updated_at?->toAtomString()]);
 
-        // Het occasion-overzicht alleen als er iets op staat (anders staat het op noindex)
-        $paginas = collect(['/', '/over-ons', '/tankstation', '/taxi-verhuur', '/contact', '/privacy'])
-            ->when($occasions->isNotEmpty(), fn ($paginas) => $paginas->push('/occasions'))
+        // Het occasion-overzicht staat er altijd in: ook zonder eigen occasions heeft het inhoud (inruil, zoekopdracht, Taggle)
+        $paginas = collect(['/', '/over-ons', '/occasions', '/tankstation', '/taxi-verhuur', '/contact', '/privacy'])
             ->merge(collect(DienstenController::slugs())->map(fn ($slug) => route('diensten.show', $slug, false)))
             ->map(fn ($pad) => ['loc' => Seo::url($pad), 'lastmod' => null]);
 

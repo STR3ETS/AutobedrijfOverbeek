@@ -34,14 +34,16 @@ class BeheerBedrijfsgegevensTest extends TestCase
             ->assertSee('KVK: 09025949')
             ->assertSee('Ma t/m vr: 7:30 – 18:00')
             ->assertSee('Za: 7:30 – 15:00')
-            ->assertSee('Ma t/m za: 7:30 – 19:00')
+            ->assertSee('Ma t/m vr: 8:00 – 17:00')
+            ->assertSee('Dagelijks: 7:30 – 21:00')
             ->assertSee('https://www.plan-it-online.com/frontend?ID=1496', false)
-            ->assertDontSee('Tankstation onbemand');
+            ->assertSee('Tankstation onbemand');
 
         $this->get('/tankstation')->assertOk()
-            ->assertSee('6 dagen per week geopend')
+            ->assertSee('elke dag geopend')
             ->assertSee('Bemand')
-            ->assertDontSee('Onbemand');
+            ->assertSee('Onbemand')
+            ->assertSee('Voor hulp bij tanken en contant betalen');
     }
 
     public function test_beheerpagina_toont_huidige_gegevens(): void

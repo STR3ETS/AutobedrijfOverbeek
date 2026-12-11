@@ -22,3 +22,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Originele foto's (1,9 GB): de geoptimaliseerde versies staan in public/assets/foto
+/public/assets/website-fotos/

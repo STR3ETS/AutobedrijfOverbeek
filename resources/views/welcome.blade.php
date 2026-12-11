@@ -4,195 +4,57 @@
   @include('layouts.head', [
       'titel' => 'Autobedrijf Overbeek Hummelo | APK, onderhoud & tankstation',
       'beschrijving' => 'Familiebedrijf aan de Dorpsstraat in Hummelo voor APK, onderhoud en reparatie, occasions, tankstation, taxi en verhuur. BOVAG- en RDW-erkend.',
+      'afbeelding' => \App\Support\Seo::url('/assets/foto/hero/home.jpg'),
     ])
 </head>
 <body class="bg-[#0D1821]">
-  <!-- Chat bubble -->
-  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full fixed bottom-4 right-4 flex items-center justify-center pulse">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.5 12C3.5 7.30558 7.30558 3.5 12 3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5C10.3278 20.5 8.77127 20.0182 7.45798 19.1861C7.21357 19.0313 6.91408 18.9899 6.63684 19.0726L3.75769 19.9319L4.84173 17.3953C4.96986 17.0955 4.94379 16.7521 4.77187 16.4751C3.9657 15.176 3.5 13.6439 3.5 12ZM12 1.5C6.20101 1.5 1.5 6.20101 1.5 12C1.5 13.8381 1.97316 15.5683 2.80465 17.0727L1.08047 21.107C0.928048 21.4637 0.99561 21.8763 1.25382 22.1657C1.51203 22.4552 1.91432 22.5692 2.28599 22.4582L6.78541 21.1155C8.32245 21.9965 10.1037 22.5 12 22.5C17.799 22.5 22.5 17.799 22.5 12C22.5 6.20101 17.799 1.5 12 1.5ZM14.2925 14.1824L12.9783 15.1081C12.3628 14.7575 11.6823 14.2681 10.9997 13.5855C10.2901 12.8759 9.76402 12.1433 9.37612 11.4713L10.2113 10.7624C10.5697 10.4582 10.6678 9.94533 10.447 9.53028L9.38284 7.53028C9.23954 7.26097 8.98116 7.0718 8.68115 7.01654C8.38113 6.96129 8.07231 7.046 7.84247 7.24659L7.52696 7.52195C6.76823 8.18414 6.3195 9.2723 6.69141 10.3741C7.07698 11.5163 7.89983 13.314 9.58552 14.9997C11.3991 16.8133 13.2413 17.5275 14.3186 17.8049C15.1866 18.0283 16.008 17.7288 16.5868 17.2572L17.1783 16.7752C17.4313 16.5691 17.5678 16.2524 17.544 15.9269C17.5201 15.6014 17.3389 15.308 17.0585 15.1409L15.3802 14.1409C15.0412 13.939 14.6152 13.9552 14.2925 14.1824Z" fill="#fff"/>
-    </svg>
-  </div>
 
   @include('layouts.header')
 
-  <!-- HERO -->
-  <div class="w-full h-auto p-2 sm:p-3">
-    <div class="w-full h-[420px] sm:h-[520px] md:h-[630px] relative overflow-hidden rounded-xl">
-      <video class="w-full h-full inset-0 object-cover absolute z-[1]" src="/assets/hero-bg-home.mp4" autoplay muted loop playsinline></video>
-      <div class="w-full h-full absolute z-[2] bg-[#0D1821]/50">
-        <div class="max-w-[1400px] mx-auto h-full flex flex-col justify-center px-4">
-          <h1 class="text-3xl sm:text-4xl md:text-5xl text-white font-bold mb-4 max-w-[30rem]">Hét vertrouwde autobedrijf in Hummelo sinds 1957</h1>
-          <p class="text-sm sm:text-base text-white font-medium max-w-[30rem] opacity-80 mb-5">
-            Bij ons staat betrouwbaarheid, service en persoonlijk contact al drie generaties centraal. Van onderhoud en occasions tot tanken en verhuur. Wij houden u mobiel.
-          </p>
-          <div class="flex items-center gap-2">
-            <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="w-full xs:w-auto sm:w-auto px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer text-center">Afspraak inplannen</a>
-          </div>
-        </div>
+  <x-hero foto="home" video="/assets/video/drone-hummelo.mp4" alt="Monteur van Autobedrijf Overbeek lijnt een auto uit in de werkplaats in Hummelo"
+    titel="Hét vertrouwde autobedrijf in Hummelo sinds 1957"
+    intro="Al drie generaties staan betrouwbaarheid, service en persoonlijk contact bij ons centraal. Van APK en onderhoud tot occasions, tanken en verhuur: wij houden u mobiel.">
+    <x-hero-knop :href="$bedrijf->afspraakUrl()" extern>Afspraak inplannen</x-hero-knop>
+    <x-hero-knop :href="$bedrijf->telefoonLink()" variant="tweede" icoon="fa-phone">Bel {{ $bedrijf->telefoon() }}</x-hero-knop>
+  </x-hero>
+
+  <!-- DIENSTEN GRID: 8 diensten + "Meer hulp nodig?" rechtsonder, 3x3 -->
+  <section class="w-full h-auto" aria-labelledby="kop-diensten">
+    <div class="max-w-[1400px] mx-auto h-full pt-10 sm:pt-[5rem] px-4">
+      <h2 id="kop-diensten" class="text-2xl sm:text-3xl md:text-4xl text-white font-bold mb-6 sm:mb-8">Onze diensten</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        @foreach (\App\Http\Controllers\DienstenController::overzicht() as $slug => $dienst)
+          <a href="{{ route('diensten.show', $slug) }}" class="group flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-5 border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
+            <span class="shrink-0 w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-blue-500 transition"><i class="fa-solid {{ $dienst['icon'] }}" aria-hidden="true"></i></span>
+            <span class="w-px self-stretch bg-white/10"></span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-white font-semibold text-base sm:text-lg">{{ $dienst['menu'] }}</span>
+              <span class="block text-white/80 text-xs sm:text-sm">{{ $dienst['kort'] }}</span>
+            </span>
+            <i class="fa-solid fa-arrow-right text-white/40 group-hover:text-white group-hover:translate-x-0.5 transition" aria-hidden="true"></i>
+          </a>
+        @endforeach
+
+        <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" rel="noopener" class="bg-blue-500 rounded-xl p-4 sm:p-5 border border-blue-500 hover:bg-blue-600 hover:border-blue-600 transition duration-300 text-white flex flex-col justify-center min-h-[92px]">
+          <span class="block font-semibold text-base sm:text-lg">Meer hulp nodig?</span>
+          <span class="block opacity-90 text-sm">Plan binnen 1 minuut uw afspraak in via onze online planner, of bel {{ $bedrijf->telefoon() }}.</span>
+        </a>
       </div>
     </div>
-  </div>
-
-  <!-- DIENSTEN GRID -->
-  <div class="w-full h-auto">
-    <div class="max-w-[1400px] mx-auto h-full pt-10 sm:pt-[5rem] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 px-4">
-      <!-- Kaarten -->
-      <a href="{{ route('diensten.show','apk') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-file-certificate fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">APK-keuring</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Jaarlijkse veiligheidscontrole volgens RDW-richtlijnen.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','onderhoud') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-wrench-simple fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Onderhoudsbeurt</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Periodiek onderhoud voor optimale betrouwbaarheid.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','olie-en-filters') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-oil-can-drip fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Olie &amp; filters vervangen</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Verversing van motorolie en vervanging van oliefilter, luchtfilter, interieurfilter.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','bandenservice') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-tire-flat fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Bandenservice</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Wisselen, balanceren, uitlijnen en nieuwe banden monteren.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','aircoservice') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-wind fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Aircoservice</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Vullen, reinigen en controleren van de airconditioning.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','remmen-vervangen') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-brake-warning fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Remmen vervangen</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Vervanging en controle van remblokken, schijven en vloeistof.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','accu-service') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-car-battery fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Accu controle en vervangen</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Testen of vervangen van een zwakke of lege accu.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','storingsdiagnose') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-bug fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Storingsdiagnose</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Uitlezen en verhelpen van motorstoringen en dashboardlampjes.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','distributieriem') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-link-simple fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Distributieriem vervangen</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Tijdige vervanging voorkomt ernstige motorschade.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','ruitreparatie-vervanging') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-diamond-half-stroke fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Ruitreparatie &amp; vervanging</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Herstel of vervanging van voorruiten en sterretjes.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','trekhaak-montage') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-truck-tow fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Trekhaak montage</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Montage van vaste of afneembare trekhaken.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','uitlaat-roetfilter') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-mask-face fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Uitlaat &amp; roetfilterservice</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Reparatie of vervanging bij lekkage of vervuiling.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','schokdempers-vering') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-car-bump fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Schokdempers &amp; vering</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Vervanging voor veilig rijcomfort en grip op de weg.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','koppeling-vervangen') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-crutch fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Koppeling vervangen</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Nieuwe koppeling bij slippen of zwaar schakelen.</p>
-        </div>
-      </a>
-
-      <a href="{{ route('diensten.show','verlichting') }}" class="flex items-center gap-4 bg-[#142533] rounded-xl p-4 sm:p-[1rem] border border-transparent hover:border-blue-500 transition duration-300 min-h-[92px]">
-        <i class="fa-solid fa-lightbulb fa-lg sm:fa-xl" style="color:#ffffff;"></i>
-        <div class="w-px self-stretch bg-white/10"></div>
-        <div class="min-w-0">
-          <h3 class="text-white font-semibold text-base sm:text-lg truncate">Verlichting</h3>
-          <p class="text-white/90 text-xs sm:text-sm">Correct werkende koplampen, remlichten en signalering.</p>
-        </div>
-      </a>
-
-      <!-- CTA tile -->
-      <a href="{{ $bedrijf->afspraakUrl() }}" target="_blank" class="bg-blue-500 rounded-xl p-4 sm:p-[1rem] border border-blue-500 hover:bg-blue-600 hover:border-blue-600 transition duration-300 text-white flex flex-col justify-center">
-        <h3 class="font-semibold text-base sm:text-lg">Meer hulp nodig?</h3>
-        <p class="opacity-90 text-sm">Plan binnen 1 minuut jouw afspraak in via onze online tool!</p>
-      </a>
-    </div>
-  </div>
+  </section>
 
   <!-- FAMILIE BLOK -->
   <div class="w-full h-auto">
     <div class="max-w-[1400px] mx-auto py-12 sm:py-[5rem] flex flex-col md:flex-row gap-6 md:gap-16 items-stretch px-4" id="familie">
       <div class="md:w-1/2 w-full flex gap-4">
-        <div class="flex-1 aspect-[3/4] md:aspect-auto relative overflow-hidden rounded-xl">
+        <div class="flex-1 aspect-[3/4] md:aspect-auto skelet relative overflow-hidden rounded-xl">
           <img src="/assets/foto/werkplaats-stan-motorkap.jpg" alt="Stan Overbeek aan het werk onder de motorkap in de werkplaats van Autobedrijf Overbeek" width="900" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[55%_35%]">
         </div>
         <div class="flex-1 flex flex-col gap-4">
-          <div class="w-full aspect-[16/10] md:h-1/2 relative overflow-hidden rounded-xl">
+          <div class="w-full aspect-[16/10] md:h-1/2 skelet relative overflow-hidden rounded-xl">
             <img src="/assets/foto/werkplaats-overzicht.jpg" alt="De werkplaats van Autobedrijf Overbeek in Hummelo met diagnoseapparatuur bij een auto" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
           </div>
-          <div class="w-full aspect-[16/10] md:h-1/2 relative overflow-hidden rounded-xl">
+          <div class="w-full aspect-[16/10] md:h-1/2 skelet relative overflow-hidden rounded-xl">
             <img src="/assets/foto/werkplaats-diagnose-laptop.jpg" alt="Diagnose met laptop en oscilloscoop in de werkplaats" width="1200" height="750" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
           </div>
         </div>
@@ -213,6 +75,25 @@
     </div>
   </div>
 
+  <!-- WERKPLAATS COLLAGE -->
+  <div class="w-full h-auto">
+    <div class="max-w-[1400px] mx-auto pb-12 sm:pb-[5rem] px-4">
+      <div class="w-full flex flex-col sm:flex-row gap-4 sm:gap-8 justify-between items-start sm:items-end mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl text-white font-bold leading-tight">Een kijkje in <br class="hidden sm:block">onze werkplaats</h2>
+        <p class="text-sm sm:text-base text-white/90 font-medium sm:text-end sm:max-w-[40%]">Van uitlijnen en aircoservice tot remmen en olie verversen: ons team staat dagelijks voor u klaar aan de {{ $bedrijf->straat() }}.</p>
+      </div>
+      <x-bento :fotos="[
+          ['/assets/foto/banden-uitlijnen.jpg', 'Een auto wordt uitgelijnd op de uitlijnbrug in de werkplaats', 'groot'],
+          ['/assets/foto/aircoservice-hoog.jpg', 'Monteur bedient het aircoapparaat naast een auto', 'hoog'],
+          ['/assets/foto/remmen-controle.jpg', 'Controle van remschijf en remklauw', 'klein'],
+          ['/assets/foto/olie-verversen.jpg', 'Monteur ververst de motorolie', 'klein'],
+          ['/assets/foto/onderstel-breed.jpg', 'Inspectie van de onderzijde van een auto op de brug', 'breed'],
+          ['/assets/foto/apk-profieldiepte.jpg', 'Meting van de profieldiepte van een autoband', 'klein'],
+          ['/assets/foto/verlichting-achterlicht.jpg', 'Monteur werkt aan het achterlicht van een auto', 'klein'],
+      ]" />
+    </div>
+  </div>
+
   <!-- OCCASIONS -->
   <div class="w-full h-auto bg-white">
     <div class="max-w-[1440px] mx-auto py-12 sm:py-[5rem] px-4 sm:px-[1.5rem] flex flex-col items-center" id="occasions">
@@ -222,7 +103,7 @@
         </div>
         <div class="w-full sm:w-1/2 sm:flex sm:justify-end">
           <p class="text-sm sm:text-base text-[#0D1821] font-medium opacity-90 sm:text-end sm:max-w-[80%]">
-            Op zoek naar een nieuwe auto? Wij hebben een continu wisselend aanbod van jonge occasions. Volledig gecontroleerd, rijklaar en inclusief garantie.
+            Op zoek naar een andere auto? Wij hebben een wisselend aanbod van jonge occasions, volledig gecontroleerd, rijklaar en met garantie. Inruil is mogelijk, en staat uw auto er niet tussen, dan zoeken wij voor u.
           </p>
         </div>
       </div>
@@ -234,12 +115,15 @@
           @endforeach
         </div>
       @else
-        <div class="w-full rounded-xl bg-gray-100 ring-1 ring-[#eeeeee] px-6 py-12 text-center mb-8">
-          <p class="text-[#0D1821] font-medium opacity-80">Ons aanbod wordt binnenkort weer aangevuld. Zoekt u iets specifieks? Bel ons gerust op <a href="{{ $bedrijf->telefoonLink() }}" class="underline">{{ $bedrijf->telefoon() }}</a>.</p>
+        <div class="w-full mb-8">
+          @include('occasions.voordelen')
         </div>
       @endif
 
-      <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-center w-full sm:w-auto px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3 cursor-pointer">Bekijk al onze occasions</a>
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-center px-6 rounded-[3px] bg-blue-500 hover:bg-blue-600 transition duration-300 text-white font-semibold text-[15px] py-3">Bekijk het actuele aanbod</a>
+        <a href="{{ route('occasions.index') }}" class="text-center px-6 rounded-[3px] bg-[#0D1821] hover:bg-[#0D1821]/90 transition duration-300 text-white font-semibold text-[15px] py-3">Inruil en zoekopdracht</a>
+      </div>
     </div>
   </div>
 

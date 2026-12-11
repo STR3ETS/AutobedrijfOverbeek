@@ -24,8 +24,9 @@ class Bedrijfsgegevens
 
     public const OPENINGSTIJDEN = [
         'werkplaats'           => 'Werkplaats & verkoop',
-        'tankstation_bemand'   => 'Tankstation bemand',
+        // Onbemand eerst: dat zijn de gewone openingstijden, bemand is voor hulp en contant betalen
         'tankstation_onbemand' => 'Tankstation onbemand',
+        'tankstation_bemand'   => 'Tankstation bemand',
     ];
 
     public const STATUSSEN = [
@@ -71,13 +72,14 @@ class Bedrijfsgegevens
                     'dagen'     => $week($werkdagen('07:30', '18:00', ['ma', 'di', 'wo', 'do', 'vr']) + ['za' => ['07:30', '15:00']]),
                     'opmerking' => null,
                 ],
+                // Bemand = hulp bij tanken en contant betalen
                 'tankstation_bemand' => [
-                    'dagen'     => $week($werkdagen('07:30', '19:00', ['ma', 'di', 'wo', 'do', 'vr', 'za'])),
-                    'opmerking' => 'Zon- en feestdagen gesloten',
+                    'dagen'     => $week($werkdagen('08:00', '17:00', ['ma', 'di', 'wo', 'do', 'vr']) + ['za' => ['08:00', '15:00']]),
+                    'opmerking' => 'Voor hulp bij tanken en contant betalen',
                 ],
-                // Nog niet bekend: wordt pas getoond zodra er in het beheer tijden zijn ingevuld
+                // Tanken met pin kan elke dag, ook op zondag
                 'tankstation_onbemand' => [
-                    'dagen'     => $week([]),
+                    'dagen'     => $week($werkdagen('07:30', '21:00', array_keys(self::DAGEN))),
                     'opmerking' => null,
                 ],
             ],

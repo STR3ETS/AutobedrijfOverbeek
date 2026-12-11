@@ -20,36 +20,16 @@
 
       {{-- Ook met het toetsenbord te openen (focus-within) --}}
       <div class="absolute left-0 top-full pt-6 -mt-1.5 hidden group-hover:block group-focus-within:block z-50">
-        <ul class="bg-white overflow-hidden p-2 rounded-md shadow-lg text-black w-[540px] grid grid-cols-2">
-          <li><a href="{{ route('diensten.show','apk') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">APK-keuring</a></li>
-          <li><a href="{{ route('diensten.show','onderhoud') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Kleine of grote onderhoudsbeurt</a></li>
-
-          <li><a href="{{ route('diensten.show','olie-en-filters') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Olie &amp; filters vervangen</a></li>
-          <li><a href="{{ route('diensten.show','bandenservice') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Bandenservice</a></li>
-
-          <li><a href="{{ route('diensten.show','aircoservice') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Aircoservice</a></li>
-          <li><a href="{{ route('diensten.show','remmen-vervangen') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Remmen vervangen</a></li>
-
-          <li><a href="{{ route('diensten.show','accu-service') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Accu controle &amp; vervanging</a></li>
-          <li><a href="{{ route('diensten.show','storingsdiagnose') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Storingsdiagnose</a></li>
-
-          <li><a href="{{ route('diensten.show','distributieriem') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Distributieriem vervangen</a></li>
-          <li><a href="{{ route('diensten.show','ruitreparatie-vervanging') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Ruitreparatie &amp; vervanging</a></li>
-
-          <li><a href="{{ route('diensten.show','trekhaak-montage') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Trekhaak montage</a></li>
-          <li><a href="{{ route('diensten.show','uitlaat-roetfilter') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Uitlaat &amp; roetfilterservice</a></li>
-
-          <li><a href="{{ route('diensten.show','schokdempers-vering') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Schokdempers &amp; vering</a></li>
-          <li><a href="{{ route('diensten.show','koppeling-vervangen') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Koppeling vervangen</a></li>
-
-          <li><a href="{{ route('diensten.show','verlichting') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Verlichting vervangen &amp; afstellen</a></li>
-          <li><a href="{{ route('diensten.show','schade') }}" class="block px-4 py-2 hover:bg-gray-100 rounded-md text-sm">Schadeservice</a></li>
+        <ul class="bg-white overflow-hidden p-2 rounded-md shadow-lg text-black w-[480px] grid grid-cols-2">
+          @foreach (\App\Http\Controllers\DienstenController::overzicht() as $slug => $dienst)
+            <li><a href="{{ route('diensten.show', $slug) }}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-100 rounded-md text-sm"><i class="fa-solid {{ $dienst['icon'] }} w-4 text-center text-[#2b7fff]" aria-hidden="true"></i>{{ $dienst['menu'] }}</a></li>
+          @endforeach
         </ul>
       </div>
     </li>
 
     <li>
-      <a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="text-[15px] text-white hover:underline">Occasions</a>
+      <a href="{{ route('occasions.index') }}" class="text-[15px] text-white hover:underline">Occasions</a>
     </li>
     <li>
       <a href="{{ url('/tankstation') }}" class="text-[15px] text-white hover:underline">Tankstation</a>
@@ -116,33 +96,13 @@
             <i class="fa-solid fa-caret-down"></i>
           </button>
           <ul id="mob-diensten" class="hidden px-2 pb-2">
-            <li><a href="{{ route('diensten.show','apk') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">APK-keuring</a></li>
-            <li><a href="{{ route('diensten.show','onderhoud') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Kleine of grote onderhoudsbeurt</a></li>
-
-            <li><a href="{{ route('diensten.show','olie-en-filters') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Olie &amp; filters vervangen</a></li>
-            <li><a href="{{ route('diensten.show','bandenservice') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Bandenservice</a></li>
-
-            <li><a href="{{ route('diensten.show','aircoservice') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Aircoservice</a></li>
-            <li><a href="{{ route('diensten.show','remmen-vervangen') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Remmen vervangen</a></li>
-
-            <li><a href="{{ route('diensten.show','accu-service') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Accu controle &amp; vervanging</a></li>
-            <li><a href="{{ route('diensten.show','storingsdiagnose') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Storingsdiagnose</a></li>
-
-            <li><a href="{{ route('diensten.show','distributieriem') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Distributieriem vervangen</a></li>
-            <li><a href="{{ route('diensten.show','ruitreparatie-vervanging') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Ruitreparatie &amp; vervanging</a></li>
-
-            <li><a href="{{ route('diensten.show','trekhaak-montage') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Trekhaak montage</a></li>
-            <li><a href="{{ route('diensten.show','uitlaat-roetfilter') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Uitlaat &amp; roetfilterservice</a></li>
-
-            <li><a href="{{ route('diensten.show','schokdempers-vering') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Schokdempers &amp; vering</a></li>
-            <li><a href="{{ route('diensten.show','koppeling-vervangen') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Koppeling vervangen</a></li>
-
-            <li><a href="{{ route('diensten.show','verlichting') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Verlichting vervangen &amp; afstellen</a></li>
-            <li><a href="{{ route('diensten.show','schade') }}" class="block px-3 py-2 rounded hover:bg-gray-100 text-sm">Schadeservice</a></li>
+            @foreach (\App\Http\Controllers\DienstenController::overzicht() as $slug => $dienst)
+              <li><a href="{{ route('diensten.show', $slug) }}" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-gray-100 text-sm"><i class="fa-solid {{ $dienst['icon'] }} w-4 text-center text-[#2b7fff]" aria-hidden="true"></i>{{ $dienst['menu'] }}</a></li>
+            @endforeach
           </ul>
         </li>
 
-        <li><a href="{{ $bedrijf->occasionsUrl() }}" target="_blank" rel="noopener" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
+        <li><a href="{{ route('occasions.index') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Occasions</a></li>
         <li><a href="{{ url('/tankstation') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Tankstation</a></li>
         <li><a href="{{ url('/taxi-verhuur') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Taxi & Verhuur</a></li>
         <li><a href="{{ url('/over-ons') }}" class="block px-3 py-3 rounded-md hover:bg-gray-100 font-semibold">Over ons</a></li>

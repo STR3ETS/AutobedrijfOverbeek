@@ -1,6 +1,6 @@
 {{-- Occasion-kaart, gebruikt op de homepage en op /occasions --}}
 <a href="{{ route('occasions.show', $occasion) }}" class="group p-4 sm:p-[1.5rem] rounded-xl bg-gray-100 flex flex-col ring-1 ring-[#eeeeee] hover:ring-blue-500 transition">
-  <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-200">
+  <div @class(["relative w-full aspect-[4/3] rounded-xl overflow-hidden", "skelet skelet-licht" => $occasion->hoofdfoto, "bg-gray-200" => ! $occasion->hoofdfoto])>
     @if ($occasion->hoofdfoto)
       <img src="{{ $occasion->hoofdfoto->thumbUrl() }}" alt="{{ $occasion->titel() }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">
     @else
